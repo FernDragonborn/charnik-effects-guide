@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When something happens: when | Charnik: the author's guide</title>
+<meta name="description" content="Effects that act at a moment, such as the start of your turn, a hit, a rest, or dropping to 0 Hit Points.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html" aria-current="page">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>When something happens: when</h1>
+<p class="about">Effects that act at a moment, such as the start of your turn, a hit, a rest, or dropping to 0 Hit Points.</p>
+<dl class="short"><div><dt>Regain 5 Hit Points at the start of each turn</dt><dd><div class="code"><pre><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="w">heal</i>(<i class="d">5</i>)</code></pre><button type="button" class="copy" data-copy="when turn.starts then heal(5)">Copy</button></div></dd></div><div><dt>Take 1d4 Fire damage at the start of each turn (Burning)</dt><dd><div class="code"><pre><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="w">take_damage</i>(<i class="d">1d4</i> fire)</code></pre><button type="button" class="copy" data-copy="when turn.starts then take_damage(1d4 fire)">Copy</button></div></dd></div><div><dt>Have at least 4 Focus Points when a fight starts (Perfect Focus)</dt><dd><div class="code"><pre><code><i class="k">when</i> initiative <i class="k">then</i> <i class="w">at_least</i>(focus.left: <i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="when initiative then at_least(focus.left: 4)">Copy</button></div></dd></div><div><dt>A Short Rest takes off a level of Exhaustion (Tireless)</dt><dd><div class="code"><pre><code><i class="k">when</i> short_rest <i class="k">then</i> exhaustion:-<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="when short_rest then exhaustion:-1">Copy</button></div></dd></div><div><dt>Offer to heal when you cast a healing spell (Blessed Healer)</dt><dd><div class="code"><pre><code><i class="k">when</i> spell.healing.cast <i class="k">then</i> <i class="k">can</i> <i class="w">heal</i>(<i class="d">2</i> + slot.level)</code></pre><button type="button" class="copy" data-copy="when spell.healing.cast then can heal(2 + slot.level)">Copy</button></div></dd></div></dl><h2 id="when"><a class="anchor" href="#when"><code>when</code> <span>at the moment something happens</span></a></h2>
+<p>After <code><i class="k">when</i></code> stands the moment, after <code><i class="k">then</i></code> what to do: any <a href="buttons.html">act a button can do</a>.</p>
+<ul>
+<li><strong><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="w">heal</i>(<i class="d">5</i>)</code></strong> does it by itself, and the sheet tells you that it did.</li>
+<li><strong><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="k">can</i> <i class="w">heal</i>(<i class="d">5</i>)</code></strong> offers a button. Use <code><i class="k">can</i></code> wherever the rule says “you can” or “you may”, or where only the table knows whether it applies.</li>
+</ul>
+<p>A question may follow the moment:</p>
+<div class="code"><pre><code><i class="k">when</i> turn.starts <i class="k">and</i> bloodied <i class="k">and</i> hp.left &gt;= <i class="d">1</i> <i class="k">then</i> <i class="w">heal</i>(<i class="d">5</i> + con.mod)
+<i class="k">when</i> turn.ends <i class="k">and</i> attacks.spent == <i class="d">0</i> <i class="k">then</i> <i class="k">can</i> <i class="w">end</i>(rage)</code></pre><button type="button" class="copy" data-copy="when turn.starts and bloodied and hp.left &gt;= 1 then heal(5 + con.mod)
+when turn.ends and attacks.spent == 0 then can end(rage)">Copy</button></div><p>The first is Heroic Rally of the Champion. “Bloodied” alone would also heal a character who lies at 0, so it asks for 1 Hit Point too.</p>
+<h2 id="the-moments"><a class="anchor" href="#the-moments">The moments</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Moment</th><th>When it is</th></tr></thead><tbody><tr><td><code>turn.starts</code>, <code>turn.ends</code></td><td>Your turn, in a fight.</td></tr>
+<tr><td><code>initiative</code></td><td>A fight begins.</td></tr>
+<tr><td><code>short_rest</code>, <code>long_rest</code></td><td>You finish the rest.</td></tr>
+<tr><td><code>damage_taken</code></td><td>You take damage. <code>damage_taken</code> is also the number: <code><i class="k">can</i> <i class="w">roll</i>(damage_taken)</code>.</td></tr>
+<tr><td><code>dropped_to_0</code></td><td>You fall to 0 Hit Points.</td></tr>
+<tr><td><code>rage.starts</code>, <code>rage.ends</code></td><td>A state is turned on or off. Any state, by its id.</td></tr>
+<tr><td><code>spell.cast</code></td><td>You cast any spell. <code>spell.hold_person.cast</code> is one spell, <code>spell.evocation.cast</code> a school.</td></tr>
+<tr><td><code>slot.spent</code></td><td>You cast with a spell slot.</td></tr>
+<tr><td><code>charges.spent</code>, <code>last_charge</code></td><td><a href="items.html#last_charge">An item&#39;s charges</a> are used; the last one is.</td></tr>
+<tr><td><code>attack.weapon.hit</code></td><td>An attack hits. The app cannot see that, so what follows is always offered as a button.</td></tr>
+<tr><td><code>attack.melee.crit</code>, <code>attack.weapon.miss</code></td><td><a href="attacks.html#crit">A crit</a> or <a href="attacks.html#on-a-hit-or-a-miss">a miss</a>.</td></tr></tbody></table></div>
+<p>What one line does never sets off another, so two of them cannot go round forever.</p>
+<h2 id="let-a-die-decide"><a class="anchor" href="#let-a-die-decide">Let a die decide</a></h2>
+<p>Roll, and give each result what it brings. A number stands for itself, <code><i class="d">2</i>..<i class="d">5</i></code> for a range:</p>
+<div class="code"><pre><code><i class="k">when</i> slot.spent <i class="k">then</i> <i class="w">roll</i>(d4 | slot.level<span class="arrow">-&gt;</span>not_spent)
+<i class="k">when</i> last_charge <i class="k">then</i> <i class="w">roll</i>(d20 | <i class="d">1</i><span class="arrow">-&gt;</span>destroyed, <i class="d">20</i><span class="arrow">-&gt;</span><i class="w">regain</i>(charges: <i class="d">1d8</i> + <i class="d">1</i>))</code></pre><button type="button" class="copy" data-copy="when slot.spent then roll(d4 | slot.level-&gt;not_spent)
+when last_charge then roll(d20 | 1-&gt;destroyed, 20-&gt;regain(charges: 1d8 + 1))">Copy</button></div><p>The first is the Boon of Spell Recall: if a d4 shows the level of the slot, the slot is not spent.</p>
+
+<p class="next">Next: <a href="formulas.html">Numbers that grow</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#when"><code>when</code></a></li><li class="d2"><a href="#the-moments">The moments</a></li><li class="d2"><a href="#let-a-die-decide">Let a die decide</a></li></ul></nav>
+</div>
+</body>
+</html>

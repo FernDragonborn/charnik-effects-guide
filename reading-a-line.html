@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a line | Charnik: the author's guide</title>
+<meta name="description" content="What each sign means, on one page. For taking apart a line that somebody else wrote.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html" aria-current="page">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>How to read a line</h1>
+<p class="about">What each sign means, on one page. For taking apart a line that somebody else wrote.</p>
+<p>Take a long one, the barbarian&#39;s Rage:</p>
+<div class="code"><pre><code><i class="w">resist</i>(bludgeoning, piercing, slashing); <i class="k">if</i> attack.from_str <i class="k">then</i> damage:+<i class="w">step</i>(barbarian.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i>, <i class="d">9</i><span class="arrow">-&gt;</span><i class="d">3</i>, <i class="d">16</i><span class="arrow">-&gt;</span><i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="resist(bludgeoning, piercing, slashing); if attack.from_str then damage:+step(barbarian.level | 1-&gt;2, 9-&gt;3, 16-&gt;4)">Copy</button></div><ul>
+<li><code>;</code> splits it into two effects.</li>
+<li>The first gives Resistance to three types, with <code>,</code> between them.</li>
+<li>The second asks a question: is this an attack made with Strength? <code>from_str</code> belongs to <code>attack</code>, so a <code>.</code> joins them.</li>
+<li>If it is, damage goes up. By how much is in <code>step</code>: the <code>|</code> divides what is looked up from the table, and <code><i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i></code> reads “from level 1, 2”.</li>
+</ul>
+<h2 id="the-signs"><a class="anchor" href="#the-signs">The signs</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Sign</th><th>Read it as</th><th>Example</th></tr></thead><tbody><tr><td><code>;</code></td><td>and also (the next effect)</td><td><code>ac:+<i class="d">1</i>; save:+<i class="d">1</i></code></td></tr>
+<tr><td><code>:</code></td><td>is, or changes by</td><td><code>ac:+<i class="d">1</i></code>, <code>count: <i class="d">2</i></code></td></tr>
+<tr><td><code>.</code></td><td>its</td><td><code>save.dex</code>, <code>monk.level</code></td></tr>
+<tr><td><code>( )</code></td><td>about this</td><td><code><i class="w">resist</i>(fire)</code></td></tr>
+<tr><td><code>,</code></td><td>and (more of the same)</td><td><code><i class="w">resist</i>(fire, cold)</code></td></tr>
+<tr><td><code>|</code></td><td>and here is how</td><td><code><i class="w">grant_resource</i>(rage: <i class="d">2</i> | regain: long)</code></td></tr>
+<tr><td><code><span class="arrow">-&gt;</span></code></td><td>gives</td><td><code><i class="w">step</i>(level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i>, <i class="d">5</i><span class="arrow">-&gt;</span><i class="d">3</i>)</code></td></tr>
+<tr><td><code>..</code></td><td>up to</td><td><code><i class="w">crit</i>(<i class="d">19</i>..<i class="d">20</i>)</code></td></tr></tbody></table></div>
+<h2 id="three-habits"><a class="anchor" href="#three-habits">Three habits</a></h2>
+<p><strong>A change has a sign.</strong> <code>ac:+<i class="d">1</i></code> adds. <code>ac:<i class="d">1</i></code> is not a line Charnik knows, because it could mean either “add 1” or “make it 1”.</p>
+<p><strong>Names are ids</strong>, in small letters with <code>_</code> for a space: Sleight of Hand is <code>sleight_of_hand</code>, Potion of Healing <code>potion_of_healing</code>. The id of any entry is in its <code>id</code> column, and the editor offers it as you type.</p>
+<p><strong>Spaces and line breaks are up to you.</strong> Break a long line wherever it helps.</p>
+<h2 id="where-a-line-is-written"><a class="anchor" href="#where-a-line-is-written">Where a line is written</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Table</th><th>Its <code>effects</code> hold</th></tr></thead><tbody><tr><td>classes and their features, species, feats, options</td><td>Always, from the level that gives them.</td></tr>
+<tr><td>items</td><td>While the item is equipped, and attuned if it needs it.</td></tr>
+<tr><td>spells</td><td>While the spell lasts.</td></tr>
+<tr><td>states (the table <code>effects</code>)</td><td>While the state is on.</td></tr></tbody></table></div>
+<p>You can write in the app or in any spreadsheet program: they are the same CSV files, and Charnik notices a saved change while it is running.</p>
+<p>What no effect can say goes in the column <code>note_en</code> beside it (<code>note_uk</code> for Ukrainian). It is shown on the sheet and changes nothing.</p>
+<p><strong>Plugins.</strong> <code><i class="w">plugin</i>(my-homebrew.exploit-die | d8@<i class="d">5</i>)</code> hands the work to a plugin of that name, for what no line can say.</p>
+
+<p class="next">Next: <a href="nothing-happens.html">When an effect does nothing</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#the-signs">The signs</a></li><li class="d2"><a href="#three-habits">Three habits</a></li><li class="d2"><a href="#where-a-line-is-written">Where a line is written</a></li></ul></nav>
+</div>
+</body>
+</html>

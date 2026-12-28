@@ -1,10 +1,11 @@
-# Effects — the author's guide
+# Effects: the author's guide
 
-How to write the `effects` column of a [Charnik](https://github.com/FernDragonborn/charnik) content pack:
-every effect, everything it can point at, and the formulas inside one.
+How to write effects for [Charnik](https://github.com/FernDragonborn/charnik), a character tracker for D&D: lines to copy,
+every word of the language, and examples that show a character sheet before and after.
 
 **Read it: <https://ferndragonborn.github.io/charnik-effects-guide/>**
 
-The page is made from [`docs/guide/effects.md`](https://github.com/FernDragonborn/charnik/blob/main/docs/guide/effects.md)
-in the Charnik repository, where a test reads every example with the app's own reader. Changes to the text go
-there; `node tools/guide-page.mjs` then writes `index.html` here.
+Everything here is generated. The text is in
+[`docs/guide/effects/`](https://github.com/FernDragonborn/charnik/tree/main/docs/guide/effects) of the Charnik repository, where a
+test reads every example with the app's own reader and works out every sheet. Changes go there;
+`node tools/guide-site.mjs` then writes this site.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only sometimes: if | Charnik: the author's guide</title>
+<meta name="description" content="Effects that hold only while something is true, such as wearing no armor, being hurt, or raging.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html" aria-current="page">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Only sometimes: if</h1>
+<p class="about">Effects that hold only while something is true, such as wearing no armor, being hurt, or raging.</p>
+<dl class="short"><div><dt>Only without armor</dt><dd><div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if not wearing_armor then speed:+10">Copy</button></div></dd></div><div><dt>Only while raging</dt><dd><div class="code"><pre><code><i class="k">if</i> rage.active <i class="k">then</i> save.str:advantage</code></pre><button type="button" class="copy" data-copy="if rage.active then save.str:advantage">Copy</button></div></dd></div><div><dt>Only at half Hit Points or fewer</dt><dd><div class="code"><pre><code><i class="k">if</i> bloodied <i class="k">then</i> ac:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="if bloodied then ac:+2">Copy</button></div></dd></div><div><dt>Only from level 11</dt><dd><div class="code"><pre><code><i class="k">if</i> level &gt;= <i class="d">11</i> <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if level &gt;= 11 then speed:+10">Copy</button></div></dd></div><div><dt>Only if you have a feat</dt><dd><div class="code"><pre><code><i class="k">if</i> <i class="w">has</i>(feat.alert) <i class="k">then</i> initiative:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="if has(feat.alert) then initiative:+2">Copy</button></div></dd></div><div><dt>Only with some attacks</dt><dd><div class="code"><pre><code><i class="k">if</i> attack.melee <i class="k">then</i> damage:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="if attack.melee then damage:+2">Copy</button></div></dd></div><div><dt>One thing or the other</dt><dd><div class="code"><pre><code><i class="k">if</i> wearing_shield <i class="k">then</i> ac:+<i class="d">1</i> <i class="k">else</i> damage:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if wearing_shield then ac:+1 else damage:+1">Copy</button></div></dd></div></dl><h2 id="if"><a class="anchor" href="#if"><code>if</code> <span>while something is so</span></a></h2>
+<p>After <code><i class="k">if</i></code> stands a question about the character. While the answer is yes, the effect after <code><i class="k">then</i></code> holds. The sheet asks again whenever anything changes, so nobody has to switch it on or off.</p>
+<figure class="card"><figcaption>Fighter 5, Str 16, at 10 Hit Points</figcaption><div class="code"><pre><code><i class="k">if</i> bloodied <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if bloodied then speed:+10">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Speed</th><td>30 ft.</td><td>40 ft.</td></tr></tbody></table></figure><p>The same character with all their Hit Points gets nothing from it:</p>
+<figure class="card"><figcaption>Fighter 5, Str 16</figcaption><div class="code"><pre><code><i class="k">if</i> bloodied <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if bloodied then speed:+10">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Speed</th><td>30 ft.</td><td>no change</td></tr></tbody></table></figure><p><strong><code><i class="k">if</i></code> or <code><i class="k">when</i></code>?</strong> <code><i class="k">if</i></code> is about what <strong>is</strong> so: “while you are raging”. <a href="when.html"><code><i class="k">when</i></code></a> is about what <strong>happens</strong>: “at the start of your turn”.</p>
+<h2 id="several-effects-under-one-question"><a class="anchor" href="#several-effects-under-one-question">Several effects under one question</a></h2>
+<p>Put them in brackets with <code>;</code>, or join them with <code><i class="k">and</i></code>:</p>
+<div class="code"><pre><code><i class="k">if</i> rage.active <i class="k">then</i> (<i class="w">resist</i>(slashing); save.str:advantage)
+<i class="k">if</i> attack.longsword <i class="k">then</i> attack:+<i class="d">1</i> <i class="k">and</i> damage:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if rage.active then (resist(slashing); save.str:advantage)
+if attack.longsword then attack:+1 and damage:+1">Copy</button></div><p>Without the brackets, <code><i class="k">if</i> rage.active <i class="k">then</i> <i class="w">resist</i>(slashing); save.str:advantage</code> gives Resistance while raging and the Advantage <strong>always</strong>: <code>;</code> begins a new effect.</p>
+<h2 id="and"><a class="anchor" href="#and"><code>and</code> <code>or</code> <code>not</code></a></h2>
+<div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">and</i> <i class="k">not</i> wearing_shield <i class="k">then</i> speed:+<i class="d">10</i>
+<i class="k">if</i> hp.left &lt;= <i class="d">0</i> <i class="k">or</i> incapacitated.active <i class="k">then</i> attack:disadvantage
+<i class="k">if</i> <i class="k">not</i> (bloodied <i class="k">or</i> wearing_armor) <i class="k">then</i> ac:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if not wearing_armor and not wearing_shield then speed:+10
+if hp.left &lt;= 0 or incapacitated.active then attack:disadvantage
+if not (bloodied or wearing_armor) then ac:+1">Copy</button></div><p><code><i class="k">not</i></code> belongs to the one thing after it. To deny two things together, put them in brackets, as in the last line.</p>
+<p>To compare, use <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>. You may write <code><i class="k">is</i></code> for <code>==</code> and <code><i class="k">is</i> <i class="k">not</i></code> for <code>!=</code>.</p>
+<h2 id="else"><a class="anchor" href="#else"><code>else</code> <span>when the answer is no</span></a></h2>
+<p>Write what holds then. More questions can follow it:</p>
+<div class="code"><pre><code><i class="k">if</i> level &gt;= <i class="d">11</i> <i class="k">then</i> ac:+<i class="d">2</i> <i class="k">else</i> <i class="k">if</i> level &gt;= <i class="d">5</i> <i class="k">then</i> ac:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if level &gt;= 11 then ac:+2 else if level &gt;= 5 then ac:+1">Copy</button></div><p>For a number that grows with level, <a href="formulas.html#step"><code>step</code></a> is shorter.</p>
+<h2 id="what-you-can-ask"><a class="anchor" href="#what-you-can-ask">What you can ask</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Ask</th><th>Yes, if</th></tr></thead><tbody><tr><td><code>rage.active</code>, <code>poisoned.active</code></td><td>That state is on, by its id.</td></tr>
+<tr><td><code>bloodied</code></td><td>Half your Hit Points or fewer are left.</td></tr>
+<tr><td><code>wearing_armor</code>, <code>wearing_shield</code></td><td>You wear any armor; you hold a shield.</td></tr>
+<tr><td><code>armor.type <i class="k">is</i> heavy</code></td><td>Which armor: <code>none</code>, <code>light</code>, <code>medium</code>, <code>heavy</code>.</td></tr>
+<tr><td><code>concentration.active</code></td><td>You concentrate on a spell. <code>concentration.spell <i class="k">is</i> hold_person</code> asks on which.</td></tr>
+<tr><td><code>level &gt;= <i class="d">5</i></code>, <code>monk.level &gt;= <i class="d">5</i></code></td><td>Your whole level; your level in one class.</td></tr>
+<tr><td><code><i class="w">has</i>(feat.alert)</code></td><td>You took the feat.</td></tr>
+<tr><td><code><i class="w">has</i>(option.archery)</code></td><td>You chose this option of a feature, such as a Fighting Style.</td></tr>
+<tr><td><code><i class="w">has</i>(species.elf)</code></td><td>You are of this species.</td></tr>
+<tr><td><code><i class="w">has</i>(proficiency.stealth)</code>, <code><i class="w">has</i>(resist.fire)</code>, <code><i class="w">has</i>(immune.fire)</code></td><td>You have it from somewhere other than this line.</td></tr>
+<tr><td><code>size &gt;= large</code></td><td>You are Large or bigger.</td></tr>
+<tr><td><code>transformed</code></td><td>You are in another creature&#39;s form.</td></tr>
+<tr><td><code>wielding_one_handed</code></td><td>You hold one melee weapon in one hand and no other weapon.</td></tr>
+<tr><td><code>combat.starts</code></td><td>It is the first round of a fight.</td></tr>
+<tr><td><code>ki.left == <i class="d">0</i></code></td><td>A pool is empty. Any <a href="formulas.html#what-a-formula-can-read">number a formula reads</a> can be asked about.</td></tr>
+<tr><td><code>attacks.spent == <i class="d">0</i></code></td><td>You have not attacked this turn.</td></tr>
+<tr><td><code>made_attack_since_last_turn</code>, <code>took_damage_since_last_turn</code></td><td>It happened since the end of your last turn.</td></tr></tbody></table></div>
+<p>Questions about an attack or a spell (<code>attack.melee</code>, <code>spell.evocation</code>) are listed with <a href="attacks.html#only-some-attacks">attacks</a> and <a href="spells.html#only-some-spells">spells</a>.</p>
+
+<p class="next">Next: <a href="when.html">When something happens: when</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#if"><code>if</code></a></li><li class="d2"><a href="#several-effects-under-one-question">Several effects under one question</a></li><li class="d2"><a href="#and"><code>and, or, not</code></a></li><li class="d2"><a href="#else"><code>else</code></a></li><li class="d2"><a href="#what-you-can-ask">What you can ask</a></li></ul></nav>
+</div>
+</body>
+</html>

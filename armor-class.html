@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armor Class and Hit Points | Charnik: the author's guide</title>
+<meta name="description" content="Bonuses to Armor Class, another way to work it out, and more Hit Points. Also how several bonuses add up.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html" aria-current="page">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Armor Class and Hit Points</h1>
+<p class="about">Bonuses to Armor Class, another way to work it out, and more Hit Points. Also how several bonuses add up.</p>
+<dl class="short"><div><dt>Add 1 to Armor Class</dt><dd><div class="code"><pre><code>ac:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="ac:+1">Copy</button></div></dd></div><div><dt>Add 1 to Armor Class and to every saving throw (Cloak of Protection)</dt><dd><div class="code"><pre><code>ac:+<i class="d">1</i>; save:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="ac:+1; save:+1">Copy</button></div></dd></div><div><dt>Armor Class is 13 + Dexterity while no armor is worn (Mage Armor)</dt><dd><div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">then</i> <i class="w">set_base</i>(ac: <i class="d">13</i> + dex.mod)</code></pre><button type="button" class="copy" data-copy="if not wearing_armor then set_base(ac: 13 + dex.mod)">Copy</button></div></dd></div><div><dt>Add 2 to Armor Class against ranged attacks only</dt><dd><div class="code"><pre><code><i class="k">if</i> attacked.ranged <i class="k">then</i> ac:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="if attacked.ranged then ac:+2">Copy</button></div></dd></div><div><dt>Add 5 to the Hit Point maximum</dt><dd><div class="code"><pre><code>hp.max:+<i class="d">5</i></code></pre><button type="button" class="copy" data-copy="hp.max:+5">Copy</button></div></dd></div><div><dt>Add 1 to the Hit Point maximum for each level (Dwarven Toughness)</dt><dd><div class="code"><pre><code>hp.max:+level</code></pre><button type="button" class="copy" data-copy="hp.max:+level">Copy</button></div></dd></div></dl><h2 id="ac"><a class="anchor" href="#ac"><code>ac</code> <span>a bonus</span></a></h2>
+<p>Add with <code>+</code>, take away with <code>-</code>. Each bonus counts, whatever gave it: a shield, a cloak and a spell all add together.</p>
+<figure class="card"><figcaption>Fighter 1, in Chain Mail, with a Shield</figcaption><div class="code"><pre><code>ac:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="ac:+1">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Armor Class</th><td>18</td><td>19</td></tr></tbody></table></figure><h2 id="set_base"><a class="anchor" href="#set_base"><code>set_base</code> <span>another way to work it out</span></a></h2>
+<p>Rules often say “your base Armor Class <strong>equals</strong> 10 plus your Dexterity and Constitution modifiers”. That is not a bonus. It is a second way to get the starting number, and you use whichever way gives more. Write it with <code>set_base</code>, and everything else still adds on top:</p>
+<figure class="card"><figcaption>Barbarian 1, Dex 14, Con 16, with a Shield</figcaption><div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">then</i> <i class="w">set_base</i>(ac: <i class="d">10</i> + dex.mod + con.mod)</code></pre><button type="button" class="copy" data-copy="if not wearing_armor then set_base(ac: 10 + dex.mod + con.mod)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Armor Class</th><td>14</td><td>17</td></tr></tbody></table></figure><p>The barbarian&#39;s 10 + 2 + 3 takes the place of the ordinary 10 + 2. The shield&#39;s 2 is added to it as before.</p>
+<p>Because the better number wins, a weaker base changes nothing, and that is right:</p>
+<figure class="card"><figcaption>Fighter 1, Dex 14, in Chain Mail</figcaption><div class="code"><pre><code><i class="w">set_base</i>(ac: <i class="d">13</i> + dex.mod)</code></pre><button type="button" class="copy" data-copy="set_base(ac: 13 + dex.mod)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Armor Class</th><td>16</td><td>no change</td></tr></tbody></table></figure><aside class="note"><p><strong>Which one do I need?</strong> “+1 to AC”, “a bonus to AC”: <code>ac:+<i class="d">1</i></code>. “Your AC equals”, “your base AC is”, “your Speed is 35 feet”: <code>set_base</code>.</p>
+</aside><h2 id="hp.max"><a class="anchor" href="#hp.max"><code>hp.max</code> <span>the Hit Point maximum</span></a></h2>
+<figure class="card"><figcaption>Wizard 5, Con 14</figcaption><div class="code"><pre><code>hp.max:+level</code></pre><button type="button" class="copy" data-copy="hp.max:+level">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Hit Point maximum</th><td>32</td><td>37</td></tr></tbody></table></figure><p>This raises the maximum. To heal, or to give Temporary Hit Points, something has to happen at a moment: see <a href="buttons.html#heal">Buttons to press</a> and <a href="when.html">When something happens</a>.</p>
+<h2 id="the-order-things-are-counted-in"><a class="anchor" href="#the-order-things-are-counted-in">The order things are counted in</a></h2>
+<p>You can write lines in any order: the result is the same. Charnik always counts like this:</p>
+<ol>
+<li>The starting number: armor or 10, or the best <code>set_base</code>.</li>
+<li>Every <code>+</code> and <code>-</code>.</li>
+<li><code>halve</code> and <code>double</code>.</li>
+<li>The limits, <code>at_most</code> last. Whatever adds up beyond the limit is lost.</li>
+</ol>
+<p><code>at_least</code> raises a number that is too low before the later bonuses are added, so a bonus from a state still counts on top of a score an item raised.</p>
+<p><strong>The same thing twice counts once.</strong> Two castings of Bless do not add together, by the rules of the game. The stronger one works, and of two equal ones the later. Two different items or spells do add.</p>
+
+<p class="next">Next: <a href="speed-senses.html">Speed, senses and size</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#ac"><code>ac</code></a></li><li class="d2"><a href="#set_base"><code>set_base</code></a></li><li class="d2"><a href="#hp.max"><code>hp.max</code></a></li><li class="d2"><a href="#the-order-things-are-counted-in">The order things are counted in</a></li></ul></nav>
+</div>
+</body>
+</html>

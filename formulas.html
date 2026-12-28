@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers that grow | Charnik: the author's guide</title>
+<meta name="description" content="Write a formula where a number would stand, and the effect keeps up with your level, your abilities and your pools.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html" aria-current="page">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Numbers that grow</h1>
+<p class="about">Write a formula where a number would stand, and the effect keeps up with your level, your abilities and your pools.</p>
+<dl class="short"><div><dt>Your Wisdom modifier, 1 at least</dt><dd><div class="code"><pre><code>save:+<i class="w">max</i>(<i class="d">1</i>, wis.mod)</code></pre><button type="button" class="copy" data-copy="save:+max(1, wis.mod)">Copy</button></div></dd></div><div><dt>Half your level, rounded up</dt><dd><div class="code"><pre><code>hp.max:+<i class="w">ceil</i>(level / <i class="d">2</i>)</code></pre><button type="button" class="copy" data-copy="hp.max:+ceil(level / 2)">Copy</button></div></dd></div><div><dt>2, then 3 from level 9, then 4 from level 16</dt><dd><div class="code"><pre><code>damage:+<i class="w">step</i>(barbarian.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i>, <i class="d">9</i><span class="arrow">-&gt;</span><i class="d">3</i>, <i class="d">16</i><span class="arrow">-&gt;</span><i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="damage:+step(barbarian.level | 1-&gt;2, 9-&gt;3, 16-&gt;4)">Copy</button></div></dd></div><div><dt>Five times your level</dt><dd><div class="code"><pre><code><i class="w">grant_resource</i>(lay_on_hands: paladin.level * <i class="d">5</i> | regain: long)</code></pre><button type="button" class="copy" data-copy="grant_resource(lay_on_hands: paladin.level * 5 | regain: long)">Copy</button></div></dd></div><div><dt>Dice whose number grows</dt><dd><div class="code"><pre><code><i class="w">grant_dice</i>(sneak_attack_dice: <i class="w">ceil</i>(rogue.level / <i class="d">2</i>)d6)</code></pre><button type="button" class="copy" data-copy="grant_dice(sneak_attack_dice: ceil(rogue.level / 2)d6)">Copy</button></div></dd></div><div><dt>A die that gets bigger</dt><dd><div class="code"><pre><code><i class="w">grant_dice</i>(bardic_inspiration_dice: 1<i class="w">d</i>(<i class="w">step</i>(bard.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">6</i>, <i class="d">5</i><span class="arrow">-&gt;</span><i class="d">8</i>, <i class="d">10</i><span class="arrow">-&gt;</span><i class="d">10</i>, <i class="d">15</i><span class="arrow">-&gt;</span><i class="d">12</i>)))</code></pre><button type="button" class="copy" data-copy="grant_dice(bardic_inspiration_dice: 1d(step(bard.level | 1-&gt;6, 5-&gt;8, 10-&gt;10, 15-&gt;12)))">Copy</button></div></dd></div></dl><p>A formula may stand anywhere a number does. Use <code>+ - * /</code> and brackets as you would on paper.</p>
+<h2 id="rounding"><a class="anchor" href="#rounding">Rounding</a></h2>
+<p>D&amp;D rounds down, and so does Charnik. Where a rule says “round up”, write <code>ceil</code>:</p>
+<figure class="card"><figcaption>Rogue 5</figcaption><div class="code"><pre><code>hp.max:+(level / <i class="d">2</i>); initiative:+<i class="w">ceil</i>(level / <i class="d">2</i>)</code></pre><button type="button" class="copy" data-copy="hp.max:+(level / 2); initiative:+ceil(level / 2)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Hit Point maximum</th><td>28</td><td>30</td></tr><tr><th scope="row">Initiative</th><td>+0</td><td>+3</td></tr></tbody></table></figure><h2 id="step"><a class="anchor" href="#step"><code>step</code> <span>a number from a table</span></a></h2>
+<p>Class tables jump at certain levels. Before each <code><span class="arrow">-&gt;</span></code> is the level, after it the value from there on:</p>
+<figure class="card"><figcaption>Barbarian 9, Str 18, with a Greataxe</figcaption><div class="code"><pre><code>damage:+<i class="w">step</i>(barbarian.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i>, <i class="d">9</i><span class="arrow">-&gt;</span><i class="d">3</i>, <i class="d">16</i><span class="arrow">-&gt;</span><i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="damage:+step(barbarian.level | 1-&gt;2, 9-&gt;3, 16-&gt;4)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Greataxe damage</th><td>1d12 +4 slashing</td><td>1d12 +7 slashing</td></tr></tbody></table></figure><p>Below the first step the value is 0.</p>
+<h2 id="max"><a class="anchor" href="#max"><code>max</code> <code>min</code> <span>at least, at most</span></a></h2>
+<p><code><i class="w">max</i>(<i class="d">1</i>, cha.mod)</code> is the larger of the two, so it is “your Charisma modifier, minimum 1”. <code><i class="w">min</i>(<i class="d">5</i>, level)</code> never goes above 5. It is easy to mix them up: <strong>a minimum is written with <code>max</code></strong>.</p>
+<figure class="card"><figcaption>Paladin 6, Cha 8</figcaption><div class="code"><pre><code>save:+<i class="w">max</i>(<i class="d">1</i>, cha.mod)</code></pre><button type="button" class="copy" data-copy="save:+max(1, cha.mod)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Wisdom save</th><td>+3</td><td>+4</td></tr></tbody></table></figure><h2 id="match"><a class="anchor" href="#match"><code>match</code> <span>one value for each exact case</span></a></h2>
+<p><code>step</code> counts upwards, <code>match</code> wants this very value and gives 0 for any other:</p>
+<div class="code"><pre><code>ac:+<i class="w">match</i>(size | small<span class="arrow">-&gt;</span><i class="d">1</i>, large<span class="arrow">-&gt;</span><i class="d">2</i>)
+<i class="w">match</i>(size | small<span class="arrow">-&gt;</span>speed:+<i class="d">5</i>, large<span class="arrow">-&gt;</span>ac:+<i class="d">1</i>)</code></pre><button type="button" class="copy" data-copy="ac:+match(size | small-&gt;1, large-&gt;2)
+match(size | small-&gt;speed:+5, large-&gt;ac:+1)">Copy</button></div><h2 id="dice"><a class="anchor" href="#dice">Dice</a></h2>
+<p><code><i class="d">2d6</i></code> is written as it is said. Either number may be worked out, in brackets: <code>(level)d6</code>, <code>1<i class="w">d</i>(<i class="w">step</i>(monk.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">6</i>, <i class="d">5</i><span class="arrow">-&gt;</span><i class="d">8</i>))</code>.</p>
+<p><code>weapon.die</code> is the die of the weapon you attack with. Dice you were given are used by their name: <code>damage:+hex_dice</code>.</p>
+<h2 id="what-a-formula-can-read"><a class="anchor" href="#what-a-formula-can-read">What a formula can read</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Is</th></tr></thead><tbody><tr><td><code>level</code>, <code>monk.level</code></td><td>Your whole level; your level in that class. 0 if you have none.</td></tr>
+<tr><td><code>proficiency_bonus</code></td><td>+2 at level 1, up to +6.</td></tr>
+<tr><td><code>str.mod</code>, <code>str.score</code></td><td>The modifier (+3), the score (16). The same for <code>dex</code>, <code>con</code>, <code>int</code>, <code>wis</code>, <code>cha</code>.</td></tr>
+<tr><td><code>hp.left</code>, <code>hp.max</code>, <code>hp.temp</code>, <code>hp.percent</code></td><td>Hit Points: now, at most, Temporary, and now as a percentage.</td></tr>
+<tr><td><code>ki.left</code>, <code>ki.max</code>, <code>ki.spent</code></td><td>Any pool, by its name. Also <code>hit_dice</code>, <code>movement</code> and <code>attacks</code>.</td></tr>
+<tr><td><code>exhaustion</code></td><td>Your Exhaustion level, 0 if none.</td></tr>
+<tr><td><code>monk.dc</code></td><td>The save DC of that class&#39;s features. <code>pc.dc</code> is that of the class the line belongs to.</td></tr>
+<tr><td><code>pc.spell.dc</code>, <code>pc.spell.mod</code>, <code>pc.spell.attack</code></td><td>The numbers you cast with.</td></tr>
+<tr><td><code>speed.base</code></td><td>Your species&#39; Speed, before anything changed it.</td></tr>
+<tr><td><code>attuned_count</code>, <code>hands_free</code>, <code>weapons_wielded</code></td><td>How many items you are attuned to; empty hands; weapons in hand.</td></tr>
+<tr><td><code>slot.level</code>, <code>spell.level</code></td><td><a href="spells.html#slot.level">In a spell</a>: the slot it was cast with, and its own level.</td></tr>
+<tr><td><code>attack.mod</code></td><td>On a weapon property: the ability modifier of this attack.</td></tr>
+<tr><td><code>item.bonus</code>, <code>item.found</code></td><td><a href="items.html">On an item</a>: the +1 it was found to be, and its rolled charges.</td></tr>
+<tr><td><code>boosted.mod</code></td><td>On a feat: the modifier of the ability the feat raised.</td></tr></tbody></table></div>
+<p>A name that does not apply to the character is 0. A rogue&#39;s line on a fighter adds nothing and breaks nothing.</p>
+<h2 id="inside-a-note"><a class="anchor" href="#inside-a-note">Inside a note</a></h2>
+<p>A note can hold a number in braces, and the sheet shows it worked out:</p>
+<div class="code"><pre><code><i class="n">note: Each creature you choose makes a Wisdom save (DC {cleric.dc})</i></code></pre><button type="button" class="copy" data-copy="note: Each creature you choose makes a Wisdom save (DC {cleric.dc})">Copy</button></div>
+<p class="next">Next: <a href="reading-a-line.html">How to read a line</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#rounding">Rounding</a></li><li class="d2"><a href="#step"><code>step</code></a></li><li class="d2"><a href="#max"><code>max, min</code></a></li><li class="d2"><a href="#match"><code>match</code></a></li><li class="d2"><a href="#dice">Dice</a></li><li class="d2"><a href="#what-a-formula-can-read">What a formula can read</a></li><li class="d2"><a href="#inside-a-note">Inside a note</a></li></ul></nav>
+</div>
+</body>
+</html>

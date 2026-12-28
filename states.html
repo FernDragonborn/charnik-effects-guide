@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States that last | Charnik: the author's guide</title>
+<meta name="description" content="Rage, a potion, Poisoned. Something that is on for a while, does what it does, and then ends.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html" aria-current="page">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>States that last</h1>
+<p class="about">Rage, a potion, Poisoned. Something that is on for a while, does what it does, and then ends.</p>
+<p>A <strong>state</strong> is on the character for a time. It is one row of the <code>effects</code> table: what it does, how long it lasts, what ends it. All the conditions of the rules are states, and yours work the same way.</p>
+<dl class="short"><div><dt>Turn a state on from a button</dt><dd><div class="code"><pre><code><i class="w">apply</i>(rage)</code></pre><button type="button" class="copy" data-copy="apply(rage)">Copy</button></div></dd></div><div><dt>Do something only while it is on</dt><dd><div class="code"><pre><code><i class="k">if</i> rage.active <i class="k">then</i> <i class="w">resist</i>(bludgeoning, piercing, slashing)</code></pre><button type="button" class="copy" data-copy="if rage.active then resist(bludgeoning, piercing, slashing)">Copy</button></div></dd></div><div><dt>Be immune to one</dt><dd><div class="code"><pre><code><i class="w">immune</i>(frightened)</code></pre><button type="button" class="copy" data-copy="immune(frightened)">Copy</button></div></dd></div><div><dt>Ten Fire damage at the start of each turn while it lasts</dt><dd><div class="code"><pre><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="w">take_damage</i>(<i class="d">10</i> fire)</code></pre><button type="button" class="copy" data-copy="when turn.starts then take_damage(10 fire)">Copy</button></div></dd></div></dl><h2 id="a-whole-state"><a class="anchor" href="#a-whole-state">A whole state</a></h2>
+<table class="row"><thead><tr><th scope="col">Column</th><th scope="col">Cell</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code class="plain">haste</code></td></tr><tr><th scope="row"><code>name_en</code></th><td><code class="plain">Haste</code></td></tr><tr><th scope="row"><code>duration_rounds</code></th><td><code class="plain">1m</code></td></tr><tr><th scope="row"><code>effects</code></th><td><div class="code"><pre><code>ac:+<i class="d">2</i>; save.dex:advantage; action:+<i class="d">1</i>; <i class="w">double</i>(speed)</code></pre><button type="button" class="copy" data-copy="ac:+2; save.dex:advantage; action:+1; double(speed)">Copy</button></div></td></tr></tbody></table><p>A button or a feature turns it on with <code><i class="w">apply</i>(haste)</code>. A player can also add any state by hand, from the effects on the sheet.</p>
+<h2 id="the-columns"><a class="anchor" href="#the-columns">The columns</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Column</th><th>What to put there</th></tr></thead><tbody><tr><td><code>effects</code></td><td>What holds while it is on. Any effect of this guide.</td></tr>
+<tr><td><code>duration_rounds</code></td><td><code><i class="d">10</i></code> is ten rounds, <code>10m</code> ten minutes, <code>8h</code> eight hours. A formula works: <code>1m * monk.level</code>. Blank: until somebody takes it off.</td></tr>
+<tr><td><code>ends_if</code></td><td>A question. The state ends as soon as the answer is yes.</td></tr>
+<tr><td><code>ends_on</code></td><td>Something that happens, and ends it.</td></tr>
+<tr><td><code>on_start</code>, <code>on_end</code></td><td><a href="buttons.html">What a button does</a>, done once as the state begins and as it ends.</td></tr>
+<tr><td><code>group</code></td><td>A word shared by states that cannot be on together. Turning one on takes the other off.</td></tr></tbody></table></div>
+<p>A round is 6 seconds, everybody&#39;s turn once.</p>
+<h2 id="what-ends-it"><a class="anchor" href="#what-ends-it">What ends it</a></h2>
+<p><strong>A question</strong> is watched all the time. Rage ends at 0 Hit Points or when you put on Heavy armor:</p>
+<table class="row"><thead><tr><th scope="col">Column</th><th scope="col">Cell</th></tr></thead><tbody><tr><th scope="row"><code>ends_if</code></th><td><div class="code"><pre><code>hp.left &lt;= <i class="d">0</i> <i class="k">or</i> incapacitated.active <i class="k">or</i> armor.type <i class="k">is</i> heavy</code></pre><button type="button" class="copy" data-copy="hp.left &lt;= 0 or incapacitated.active or armor.type is heavy">Copy</button></div></td></tr></tbody></table><p><strong>Something that happens</strong> ends it once. Several are joined with a comma:</p>
+<div class="tablewrap"><table><thead><tr><th>In <code>ends_on</code></th><th>Ends when</th></tr></thead><tbody><tr><td><code>attack</code></td><td>You make an attack roll.</td></tr>
+<tr><td><code>attack.hit</code></td><td>One of your attacks hits. Only you know, so it is offered with the roll.</td></tr>
+<tr><td><code>spell.cast</code></td><td>You cast a spell.</td></tr>
+<tr><td><code>damage_taken</code></td><td>You take damage.</td></tr>
+<tr><td><code>turn.starts</code>, <code>turn.ends</code></td><td>Your next turn begins or ends.</td></tr>
+<tr><td><code>short_rest</code>, <code>long_rest</code></td><td>You finish that rest.</td></tr>
+<tr><td><code>turn.ends(save.wis | dc: <i class="d">13</i>)</code></td><td>At the end of each of your turns you may make this save, and a success ends it.</td></tr></tbody></table></div>
+<h2 id="conditions-inside-conditions"><a class="anchor" href="#conditions-inside-conditions">Conditions inside conditions</a></h2>
+<p><code>apply</code> also stands among effects. Unconscious includes two other conditions, and adds what it does itself:</p>
+<figure class="card"><figcaption>Fighter 5, Dex 14</figcaption><div class="code"><pre><code><i class="w">apply</i>(incapacitated); <i class="w">apply</i>(prone); <i class="w">lock</i>(speed: <i class="d">0</i>); <i class="w">auto_fail</i>(save.str, save.dex); attacked:advantage</code></pre><button type="button" class="copy" data-copy="apply(incapacitated); apply(prone); lock(speed: 0); auto_fail(save.str, save.dex); attacked:advantage">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Speed</th><td>30 ft.</td><td>0 ft.</td></tr><tr><th scope="row">Dexterity save</th><td>+2</td><td>+2, fails</td></tr></tbody></table></figure><p>When Unconscious ends, the two it brought end with it.</p>
+
+<p class="next">Next: <a href="items.html">Magic items</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#a-whole-state">A whole state</a></li><li class="d2"><a href="#the-columns">The columns</a></li><li class="d2"><a href="#what-ends-it">What ends it</a></li><li class="d2"><a href="#conditions-inside-conditions">Conditions inside conditions</a></li></ul></nav>
+</div>
+</body>
+</html>

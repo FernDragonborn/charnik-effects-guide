@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proficiency | Charnik: the author's guide</title>
+<meta name="description" content="Skills, saving throws, weapons, armor and tools; Expertise and half proficiency.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html" aria-current="page">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Proficiency</h1>
+<p class="about">Skills, saving throws, weapons, armor and tools; Expertise and half proficiency.</p>
+<dl class="short"><div><dt>Proficiency in Stealth</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(check.stealth)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(check.stealth)">Copy</button></div></dd></div><div><dt>Expertise in Stealth</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(check.stealth | as: expertise)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(check.stealth | as: expertise)">Copy</button></div></dd></div><div><dt>Half proficiency in every skill you lack (Jack of All Trades)</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(check.skill | as: half_down)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(check.skill | as: half_down)">Copy</button></div></dd></div><div><dt>Proficiency in Wisdom saving throws</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(save.wis)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(save.wis)">Copy</button></div></dd></div><div><dt>Proficiency with longbows, and with every martial weapon</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(weapon.longbow, weapon.martial)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(weapon.longbow, weapon.martial)">Copy</button></div></dd></div><div><dt>Proficiency with Heavy armor</dt><dd><div class="code"><pre><code><i class="w">grant_proficiency</i>(armor.heavy)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(armor.heavy)">Copy</button></div></dd></div></dl><h2 id="grant_proficiency"><a class="anchor" href="#grant_proficiency"><code>grant_proficiency</code></a></h2>
+<p>Your Proficiency Bonus grows with your level, from +2 to +6, and is added to what you are proficient in. So never write the number itself: <code>check.stealth:+<i class="d">3</i></code> is right at level 5 and wrong at level 9.</p>
+<figure class="card"><figcaption>Rogue 5, Dex 16</figcaption><div class="code"><pre><code><i class="w">grant_proficiency</i>(check.stealth)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(check.stealth)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Stealth</th><td>+3</td><td>+6</td></tr></tbody></table></figure><p>It is never added twice. A second source of the same proficiency changes nothing, and Expertise is written as such:</p>
+<div class="tablewrap"><table><thead><tr><th><code>as:</code></th><th>The bonus you add</th></tr></thead><tbody><tr><td>nothing</td><td>All of it.</td></tr>
+<tr><td><code>expertise</code></td><td>Twice.</td></tr>
+<tr><td><code>half_down</code></td><td>Half, rounded down, where you had none (Jack of All Trades).</td></tr>
+<tr><td><code>half_up</code></td><td>Half, rounded up, where you had none.</td></tr></tbody></table></div>
+<figure class="card"><figcaption>Rogue 5, Dex 16</figcaption><div class="code"><pre><code><i class="w">grant_proficiency</i>(check.stealth | as: expertise)</code></pre><button type="button" class="copy" data-copy="grant_proficiency(check.stealth | as: expertise)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Stealth</th><td>+3</td><td>+9</td></tr></tbody></table></figure><h2 id="what-it-can-be-given-in"><a class="anchor" href="#what-it-can-be-given-in">What it can be given in</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Write inside the brackets</th><th>Gives</th></tr></thead><tbody><tr><td><code>check.stealth</code>, <code>check.skill</code>, <code>check.str</code></td><td>One skill; every skill; every Strength check.</td></tr>
+<tr><td><code>save.wis</code>, <code>save</code></td><td>One saving throw; all six.</td></tr>
+<tr><td><code>weapon.simple</code>, <code>weapon.martial</code>, <code>weapon.longbow</code></td><td>A category of weapons; one kind.</td></tr>
+<tr><td><code>armor.light</code>, <code>armor.medium</code>, <code>armor.heavy</code>, <code>armor.shield</code></td><td>A kind of armor.</td></tr>
+<tr><td><code>tool.thieves_tools</code></td><td>A tool, by its id.</td></tr></tbody></table></div>
+<p><code><i class="w">has</i>(proficiency.stealth)</code> asks for one in a condition.</p>
+<p><code>proficiency_bonus:+<i class="d">1</i></code> changes the bonus itself, everywhere it is used.</p>
+
+<p class="next">Next: <a href="uses.html">Uses and dice</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#grant_proficiency"><code>grant_proficiency</code></a></li><li class="d2"><a href="#what-it-can-be-given-in">What it can be given in</a></li></ul></nav>
+</div>
+</body>
+</html>

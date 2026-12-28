@@ -1,0 +1,125 @@
+/* Finding a word, copying a line, and which heading is being read. */
+(() => {
+	const field = document.getElementById('find');
+	const list = document.getElementById('found');
+	const entries = window.GUIDE ?? [];
+	const SHOWN = 12;
+	let chosen = -1;
+
+	/** Lower is better: the whole word, its beginning, anywhere in the name, anywhere in what is said. */
+	const rank = ([name, says], asked) => {
+		const own = name.toLowerCase();
+		if (own === asked) return 0;
+		if (own.startsWith(asked)) return 1;
+		if (own.includes(asked)) return 2;
+		const all = `${own} ${says.toLowerCase()}`;
+		return asked.split(/\s+/).every((word) => all.includes(word)) ? 3 : Infinity;
+	};
+	const choose = (index) => {
+		const items = [...list.children];
+		chosen = items.length ? (index + items.length) % items.length : -1;
+		items.forEach((item, at) => item.setAttribute('aria-selected', String(at === chosen)));
+		items[chosen]?.scrollIntoView({ block: 'nearest' });
+		if (items[chosen]) field.setAttribute('aria-activedescendant', items[chosen].id);
+	};
+	const show = () => {
+		const asked = field.value.trim().toLowerCase();
+		const found = asked
+			? entries
+					.map((entry) => ({ entry, at: rank(entry, asked) }))
+					.filter(({ at }) => at < Infinity)
+					.sort((a, b) => a.at - b.at)
+					.slice(0, SHOWN)
+			: [];
+		list.replaceChildren(
+			...found.map(({ entry: [name, says, href] }, at) => {
+				const item = document.createElement('li');
+				item.id = `found-${at}`;
+				item.setAttribute('role', 'option');
+				const link = document.createElement('a');
+				link.href = href;
+				link.tabIndex = -1;
+				const title = document.createElement('b');
+				title.textContent = name;
+				const about = document.createElement('span');
+				about.textContent = says;
+				link.append(title, about);
+				item.append(link);
+				return item;
+			}),
+		);
+		if (asked && !found.length) {
+			const none = document.createElement('li');
+			none.className = 'none';
+			none.textContent =
+				'Nothing by that name. Try a word from the rule itself: "resistance", "Short Rest".';
+			list.append(none);
+		}
+		list.hidden = !asked;
+		field.setAttribute('aria-expanded', String(!list.hidden));
+		choose(0);
+	};
+	field.addEventListener('input', show);
+	field.addEventListener('focus', show);
+	field.addEventListener('keydown', (event) => {
+		if (event.code === 'ArrowDown') choose(chosen + 1);
+		else if (event.code === 'ArrowUp') choose(chosen - 1);
+		else if (event.code === 'Enter') {
+			const link = list.children[chosen]?.querySelector('a');
+			if (link) location.href = link.href;
+			close();
+		} else if (event.code === 'Escape') {
+			field.value = '';
+			close();
+		} else return;
+		event.preventDefault();
+	});
+	const close = () => {
+		list.hidden = true;
+		field.setAttribute('aria-expanded', 'false');
+	};
+	document.addEventListener('click', (event) => {
+		if (!event.target.closest('.find') || event.target.closest('#found a')) close();
+		const button = event.target.closest('.copy');
+		if (!button) return;
+		navigator.clipboard.writeText(button.dataset.copy).then(
+			() => (button.textContent = 'Copied'),
+			() => (button.textContent = 'Not copied'),
+		);
+		setTimeout(() => (button.textContent = 'Copy'), 1500);
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== '/' || event.target.closest('input, textarea')) return;
+		event.preventDefault();
+		field.focus();
+	});
+
+	// a phone starts with the pages folded
+	const nav = document.querySelector('.nav');
+	if (matchMedia('(max-width: 60rem)').matches) nav.open = false;
+	document.querySelector('.nav [aria-current]')?.scrollIntoView({ block: 'nearest' });
+
+	const links = [...document.querySelectorAll('.here a')];
+	const headings = links.map((link) =>
+		document.getElementById(decodeURIComponent(link.hash.slice(1))),
+	);
+	let frame = 0;
+	const mark = () => {
+		frame = 0;
+		let active = 0;
+		headings.forEach((heading, at) => {
+			if (heading && heading.getBoundingClientRect().top < innerHeight * 0.25) active = at;
+		});
+		if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+			active = links.length - 1;
+		links.forEach((link, at) =>
+			at === active
+				? link.setAttribute('aria-current', 'location')
+				: link.removeAttribute('aria-current'),
+		);
+	};
+	if (links.length) {
+		addEventListener('scroll', () => (frame ||= requestAnimationFrame(mark)), { passive: true });
+		mark();
+	}
+})();

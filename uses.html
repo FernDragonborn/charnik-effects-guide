@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uses and dice | Charnik: the author's guide</title>
+<meta name="description" content="Things you can do a limited number of times, how they come back, and dice of your own to roll.">
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html" aria-current="page">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Uses and dice</h1>
+<p class="about">Things you can do a limited number of times, how they come back, and dice of your own to roll.</p>
+<dl class="short"><div><dt>Something you can do 2 times per Long Rest</dt><dd><div class="code"><pre><code><i class="w">grant_resource</i>(lucky_charm: <i class="d">2</i> | regain: long)</code></pre><button type="button" class="copy" data-copy="grant_resource(lucky_charm: 2 | regain: long)">Copy</button></div></dd></div><div><dt>As many times as your Proficiency Bonus</dt><dd><div class="code"><pre><code><i class="w">grant_resource</i>(breath_weapon: proficiency_bonus | regain: long)</code></pre><button type="button" class="copy" data-copy="grant_resource(breath_weapon: proficiency_bonus | regain: long)">Copy</button></div></dd></div><div><dt>Points equal to your level, back on any rest (Monk's Focus)</dt><dd><div class="code"><pre><code><i class="w">grant_resource</i>(focus: monk.level | regain: short)</code></pre><button type="button" class="copy" data-copy="grant_resource(focus: monk.level | regain: short)">Copy</button></div></dd></div><div><dt>A wand with 7 charges that regains 1d6 + 1 at dawn</dt><dd><div class="code"><pre><code><i class="w">grant_resource</i>(wand_of_fireballs: <i class="d">7</i> | regain: <i class="w">dawn</i>(<i class="d">1d6</i> + <i class="d">1</i>))</code></pre><button type="button" class="copy" data-copy="grant_resource(wand_of_fireballs: 7 | regain: dawn(1d6 + 1))">Copy</button></div></dd></div><div><dt>Sneak Attack dice, once a turn</dt><dd><div class="code"><pre><code><i class="w">grant_dice</i>(sneak_attack_dice: <i class="w">ceil</i>(rogue.level / <i class="d">2</i>)d6 | once: turn)</code></pre><button type="button" class="copy" data-copy="grant_dice(sneak_attack_dice: ceil(rogue.level / 2)d6 | once: turn)">Copy</button></div></dd></div><div><dt>Two more points in a pool you already have</dt><dd><div class="code"><pre><code>focus.max:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="focus.max:+2">Copy</button></div></dd></div></dl><h2 id="grant_resource"><a class="anchor" href="#grant_resource"><code>grant_resource</code> <span>a number of uses</span></a></h2>
+<p>It puts a row of marks on the sheet. Press one to spend it.</p>
+<figure class="card"><figcaption>Barbarian 5</figcaption><div class="code"><pre><code><i class="w">grant_resource</i>(rage: <i class="w">step</i>(barbarian.level | <i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i>, <i class="d">3</i><span class="arrow">-&gt;</span><i class="d">3</i>, <i class="d">6</i><span class="arrow">-&gt;</span><i class="d">4</i>, <i class="d">12</i><span class="arrow">-&gt;</span><i class="d">5</i>, <i class="d">17</i><span class="arrow">-&gt;</span><i class="d">6</i>) | regain: short_one)</code></pre><button type="button" class="copy" data-copy="grant_resource(rage: step(barbarian.level | 1-&gt;2, 3-&gt;3, 6-&gt;4, 12-&gt;5, 17-&gt;6) | regain: short_one)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Rage uses</th><td>none</td><td>3</td></tr></tbody></table></figure><p>Three parts, all needed:</p>
+<ul>
+<li><code>rage</code> is the name you invent. The rest of your lines know the pool by it: <code>rage.left</code> is how many are left, <code>rage.max</code> how many there are, <code>rage.spent</code> how many are gone.</li>
+<li>After <code>:</code>, how many. A number, or a <a href="formulas.html">formula</a> that grows.</li>
+<li>After <code>regain:</code>, when they come back.</li>
+</ul>
+<p>This only counts. What a use <strong>does</strong> is a button, and it names the pool that pays for it: <a href="buttons.html">Buttons to press</a>.</p>
+<h2 id="regain"><a class="anchor" href="#regain"><code>regain</code> <span>when uses come back</span></a></h2>
+<div class="tablewrap"><table><thead><tr><th><code>regain:</code></th><th>The uses come back</th></tr></thead><tbody><tr><td><code>short</code></td><td>All, on a Short Rest or a Long Rest.</td></tr>
+<tr><td><code>long</code></td><td>All, on a Long Rest only.</td></tr>
+<tr><td><code>short_one</code></td><td>One on a Short Rest, all on a Long Rest (Rage, Second Wind, Channel Divinity).</td></tr>
+<tr><td><code>dawn</code>, <code>dusk</code></td><td>When you press <strong>Dawn</strong> or <strong>Dusk</strong> in the app. A rest does not do it: a wand waits for the sun, not for your sleep.</td></tr>
+<tr><td><code>turn</code></td><td>At the start of each of your turns.</td></tr>
+<tr><td><code>initiative</code></td><td>When you roll Initiative.</td></tr>
+<tr><td><code>consumable</code></td><td>Never. Once spent it is used up.</td></tr>
+<tr><td><code>other</code></td><td>When you say so. For what only the GM can decide.</td></tr></tbody></table></div>
+<p>An amount in brackets brings back that many and not all: <code><i class="w">dawn</i>(<i class="d">1d6</i> + <i class="d">1</i>)</code>, <code><i class="w">long</i>(<i class="d">2</i>)</code>. The die is rolled at that moment.</p>
+<h2 id="uses-for-casting-a-spell"><a class="anchor" href="#uses-for-casting-a-spell">Uses for casting a spell</a></h2>
+<p><code>spell:</code> lets the pool pay for that spell in place of a slot. The cast menu then offers it.</p>
+<div class="code"><pre><code><i class="w">grant_resource</i>(misty_step: <i class="d">1</i> | regain: long | spell: misty_step)</code></pre><button type="button" class="copy" data-copy="grant_resource(misty_step: 1 | regain: long | spell: misty_step)">Copy</button></div><h2 id="grant_dice"><a class="anchor" href="#grant_dice"><code>grant_dice</code> <span>dice to roll</span></a></h2>
+<p>Dice that belong to the character and not to one weapon: Sneak Attack, Bardic Inspiration, the extra damage of Hunter&#39;s Mark. They stand on the sheet as a button that rolls them. The name has to end in <code>_dice</code>.</p>
+<figure class="card"><figcaption>Rogue 5</figcaption><div class="code"><pre><code><i class="w">grant_dice</i>(sneak_attack_dice: <i class="w">ceil</i>(rogue.level / <i class="d">2</i>)d6 | once: turn)</code></pre><button type="button" class="copy" data-copy="grant_dice(sneak_attack_dice: ceil(rogue.level / 2)d6 | once: turn)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Sneak attack dice</th><td>none</td><td>3d6</td></tr></tbody></table></figure><p><code>once: turn</code> marks them used after a roll until your next turn. It reminds and does not forbid: Sneak Attack works again on somebody else&#39;s turn.</p>
+<div class="tablewrap"><table><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code><i class="k">if</i> attack.weapon <i class="k">then</i> damage:+hex_dice</code></td><td>The dice you granted are added to this damage by themselves.</td></tr>
+<tr><td><code>sneak_attack_dice.count:+<i class="d">1</i></code></td><td>One die more in a pool another row gives.</td></tr>
+<tr><td><code><i class="w">at_least</i>(bardic_inspiration_dice: d10)</code></td><td>The dice become d10, unless they are bigger already.</td></tr></tbody></table></div>
+
+<p class="next">Next: <a href="buttons.html">Buttons to press</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#grant_resource"><code>grant_resource</code></a></li><li class="d2"><a href="#regain"><code>regain</code></a></li><li class="d2"><a href="#uses-for-casting-a-spell">Uses for casting a spell</a></li><li class="d2"><a href="#grant_dice"><code>grant_dice</code></a></li></ul></nav>
+</div>
+</body>
+</html>
