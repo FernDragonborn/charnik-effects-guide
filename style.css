@@ -313,12 +313,18 @@ main h3 {
 }
 h2 code,
 h3 code {
-	font-weight: 600;
+	padding: 0;
+	font-size: 1em;
+	font-weight: 650;
+	background: none;
 }
 h2 .anchor > code + span,
 h3 .anchor > code + span {
-	margin-left: 0.3rem;
-	font-weight: 500;
+	display: block;
+	margin-top: 0.3rem;
+	font-family: var(--body, inherit);
+	font-size: 1rem;
+	font-weight: 400;
 	color: var(--quiet);
 }
 main p,

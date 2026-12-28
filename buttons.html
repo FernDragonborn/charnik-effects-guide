@@ -42,76 +42,76 @@ spend(wild_shape); gain(slot: 1)">Copy</button></div><p>When <code>cost</code> a
 <div class="code"><pre><code><i class="w">heal</i>(x)
 <i class="w">cast</i>(fireball | level: <i class="d">2</i> + x | dc: <i class="d">15</i>)</code></pre><button type="button" class="copy" data-copy="heal(x)
 cast(fireball | level: 2 + x | dc: 15)">Copy</button></div><h2 id="healing-and-harm"><a class="anchor" href="#healing-and-harm">Healing and harm</a></h2>
-<h3 id="heal"><a class="anchor" href="#heal"><code>heal</code> <span>Hit Points back</span></a></h3>
+<h3 id="heal"><a class="anchor" href="#heal"><code>heal</code> <span>Hit Points regained</span></a></h3>
 <p>Up to the maximum and no further. <code><i class="w">heal</i>(<i class="d">5</i>)</code>, or dice, or a formula.</p>
 <h3 id="temp_hp"><a class="anchor" href="#temp_hp"><code>temp_hp</code> <span>Temporary Hit Points</span></a></h3>
 <p>They are lost before your own Hit Points, and they do not add up. If you have 4 and get 6, you have 6. If you have 8 and get 6, you still have 8.</p>
-<div class="code"><pre><code><i class="w">temp_hp</i>(<i class="d">1d4</i> + <i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="temp_hp(1d4 + 4)">Copy</button></div><h3 id="take_damage"><a class="anchor" href="#take_damage"><code>take_damage</code> <span>damage to yourself</span></a></h3>
+<div class="code"><pre><code><i class="w">temp_hp</i>(<i class="d">1d4</i> + <i class="d">4</i>)</code></pre><button type="button" class="copy" data-copy="temp_hp(1d4 + 4)">Copy</button></div><h3 id="take_damage"><a class="anchor" href="#take_damage"><code>take_damage</code> <span>Damage to yourself</span></a></h3>
 <p>Give it a type, and your Resistances count: <code><i class="w">take_damage</i>(<i class="d">1d6</i> fire)</code>. <code><i class="w">take_damage</i>(<i class="d">5</i> | unreduced)</code> goes past them, and past Temporary Hit Points.</p>
-<h3 id="reduce_damage"><a class="anchor" href="#reduce_damage"><code>reduce_damage</code> <span>less of the damage you just took</span></a></h3>
+<h3 id="reduce_damage"><a class="anchor" href="#reduce_damage"><code>reduce_damage</code> <span>Less of the damage you just took</span></a></h3>
 <p>It works on the last hit you entered and gives back the difference, so it fits a Reaction: <code><i class="w">reduce_damage</i>(<i class="d">1d10</i> + dex.mod)</code>. <code><i class="w">reduce_damage</i>(half)</code> halves it (Uncanny Dodge).</p>
-<h3 id="lower_hp_max"><a class="anchor" href="#lower_hp_max"><code>lower_hp_max</code> <span>a lower maximum</span></a></h3>
+<h3 id="lower_hp_max"><a class="anchor" href="#lower_hp_max"><code>lower_hp_max</code> <span>A lower Hit Point maximum</span></a></h3>
 <p>Lasts until a Long Rest: <code><i class="w">lower_hp_max</i>(<i class="d">1d10</i>)</code>. Add <code>until: short_rest</code> for a shorter one.</p>
-<h3 id="exhaustion"><a class="anchor" href="#exhaustion"><code>exhaustion</code> <span>levels of Exhaustion</span></a></h3>
+<h3 id="exhaustion"><a class="anchor" href="#exhaustion"><code>exhaustion</code> <span>Levels of Exhaustion</span></a></h3>
 <p><code>exhaustion:+<i class="d">1</i></code> adds a level, <code>exhaustion:-<i class="d">1</i></code> removes one.</p>
 <h2 id="rolling"><a class="anchor" href="#rolling">Rolling</a></h2>
-<h3 id="roll"><a class="anchor" href="#roll"><code>roll</code> <span>dice, a save or a check</span></a></h3>
+<h3 id="roll"><a class="anchor" href="#roll"><code>roll</code> <span>A roll of dice, a save or a check</span></a></h3>
 <div class="tablewrap"><table><thead><tr><th>Act</th><th>On a press</th></tr></thead><tbody><tr><td><code><i class="w">roll</i>(<i class="d">2d6</i>)</code></td><td>Rolls the dice and puts the result in the log.</td></tr>
 <tr><td><code><i class="w">roll</i>(sneak_attack_dice)</code></td><td>Rolls dice <a href="uses.html#grant_dice">you were given</a>. <code>less: <i class="d">1</i></code> leaves one out, for a feature that trades it.</td></tr>
 <tr><td><code><i class="w">roll</i>(save.con | dc: <i class="d">15</i>)</code></td><td>Makes your own saving throw. What stands after it happens only on a success.</td></tr>
 <tr><td><code><i class="w">roll</i>(<i class="d">1d10</i> | spend_on: success)</code></td><td>Rolls, then asks whether it helped. The use is spent only if it did (Tactical Mind).</td></tr></tbody></table></div>
 <p>To do one thing on a success and another on a failure, ask about the roll:</p>
-<div class="code"><pre><code><i class="k">if</i> <i class="w">roll</i>(save.con) &gt;= <i class="d">11</i> <i class="k">then</i> exhaustion:-<i class="d">1</i> <i class="k">else</i> exhaustion:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if roll(save.con) &gt;= 11 then exhaustion:-1 else exhaustion:+1">Copy</button></div><h3 id="reroll"><a class="anchor" href="#reroll"><code>reroll</code> <span>the last roll again</span></a></h3>
+<div class="code"><pre><code><i class="k">if</i> <i class="w">roll</i>(save.con) &gt;= <i class="d">11</i> <i class="k">then</i> exhaustion:-<i class="d">1</i> <i class="k">else</i> exhaustion:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if roll(save.con) &gt;= 11 then exhaustion:-1 else exhaustion:+1">Copy</button></div><h3 id="reroll"><a class="anchor" href="#reroll"><code>reroll</code> <span>The last roll made again</span></a></h3>
 <div class="tablewrap"><table><thead><tr><th>Act</th><th>On a press</th></tr></thead><tbody><tr><td><code><i class="w">reroll</i>(d20_test | keep: new)</code></td><td>The last d20 is rolled again and the new result stands (Heroic Inspiration). <code>keep: higher</code> keeps the better, <code>keep: any</code> lets you pick.</td></tr>
 <tr><td><code><i class="w">reroll</i>(save | +fighter.level)</code></td><td>Asks which save you failed and makes it again with a bonus (Indomitable).</td></tr>
 <tr><td><code><i class="w">reroll</i>(damage | count: <i class="d">2</i>)</code></td><td>Rolls up to two of the last damage dice again, the worst first.</td></tr></tbody></table></div>
-<h3 id="add_to_roll"><a class="anchor" href="#add_to_roll"><code>add_to_roll</code> <span>a bonus after the roll</span></a></h3>
+<h3 id="add_to_roll"><a class="anchor" href="#add_to_roll"><code>add_to_roll</code> <span>A bonus after the roll</span></a></h3>
 <p><code><i class="w">add_to_roll</i>(<i class="d">1d4</i> | for: save)</code> changes the last saving throw, if you see that it just missed. Without <code>for:</code> it fits any d20.</p>
-<h3 id="change_damage"><a class="anchor" href="#change_damage"><code>change_damage</code> <span>another type</span></a></h3>
+<h3 id="change_damage"><a class="anchor" href="#change_damage"><code>change_damage</code> <span>Another damage type</span></a></h3>
 <p><code><i class="w">change_damage</i>(fire)</code>: the damage you just rolled becomes Fire damage.</p>
-<h3 id="keep_rolls"><a class="anchor" href="#keep_rolls"><code>keep_rolls</code> <span>rolled ahead</span></a></h3>
+<h3 id="keep_rolls"><a class="anchor" href="#keep_rolls"><code>keep_rolls</code> <span>Dice rolled ahead of time</span></a></h3>
 <p><code><i class="w">keep_rolls</i>(foresight: <i class="d">1d20</i> | count: <i class="d">2</i>)</code> rolls two d20 and keeps the numbers on the sheet. <code><i class="w">use_kept</i>(foresight)</code> puts one of them in place of a roll.</p>
-<h3 id="roll_table"><a class="anchor" href="#roll_table"><code>roll_table</code> <span>a random table</span></a></h3>
+<h3 id="roll_table"><a class="anchor" href="#roll_table"><code>roll_table</code> <span>A roll on a random table</span></a></h3>
 <p><code><i class="w">roll_table</i>(prayer_beads)</code> rolls on that table, says the row, and does what the row says.</p>
 <h2 id="spending-and-getting-back"><a class="anchor" href="#spending-and-getting-back">Spending and getting back</a></h2>
-<h3 id="spend"><a class="anchor" href="#spend"><code>spend</code> <span>take from somewhere else too</span></a></h3>
+<h3 id="spend"><a class="anchor" href="#spend"><code>spend</code> <span>A cost paid from another pool</span></a></h3>
 <p>The button&#39;s own <code>cost</code> is taken already. <code>spend</code> is for a second price:</p>
 <div class="tablewrap"><table><thead><tr><th>Act</th><th>Takes</th></tr></thead><tbody><tr><td><code><i class="w">spend</i>(wild_shape)</code></td><td>One use of another pool. <code><i class="w">spend</i>(ki: <i class="d">2</i>)</code> takes two.</td></tr>
 <tr><td><code><i class="w">spend</i>(slot)</code></td><td>A spell slot. The player says which; <code><i class="w">spend</i>(slot | <i class="w">at_least</i>(<i class="d">3</i>))</code> wants level 3 or higher.</td></tr>
 <tr><td><code><i class="w">spend</i>(pact_slot)</code></td><td>A Pact Magic slot.</td></tr>
 <tr><td><code><i class="w">spend</i>(hit_die)</code></td><td>A Hit Die, which heals as on a Short Rest. <code><i class="w">spend</i>(hit_dice: <i class="d">2</i>)</code> only takes them.</td></tr>
 <tr><td><code><i class="w">spend</i>(movement: <i class="d">15</i>)</code></td><td>Feet of this turn&#39;s movement. <code>half</code> and <code>all</code> work too.</td></tr></tbody></table></div>
-<h3 id="regain"><a class="anchor" href="#regain"><code>regain</code> <span>give uses back</span></a></h3>
+<h3 id="regain"><a class="anchor" href="#regain"><code>regain</code> <span>Uses given back</span></a></h3>
 <p><code><i class="w">regain</i>(rage)</code> fills the pool, <code><i class="w">regain</i>(focus: <i class="d">2</i>)</code> gives back two. <code><i class="w">regain</i>(slot | <i class="w">at_most</i>(<i class="d">3</i>))</code> gives back one spent spell slot; if there are several, the player picks.</p>
-<h3 id="gain"><a class="anchor" href="#gain"><code>gain</code> <span>more than you had</span></a></h3>
+<h3 id="gain"><a class="anchor" href="#gain"><code>gain</code> <span>Uses above the maximum</span></a></h3>
 <p><code><i class="w">gain</i>(slot: <i class="d">3</i>)</code> is a slot <strong>above</strong> your usual number, until a Long Rest. <code><i class="w">gain</i>(ki: <i class="d">2</i>)</code> does the same for a pool. <code><i class="w">gain</i>(action)</code> is one more action this turn.</p>
-<h3 id="rest"><a class="anchor" href="#rest"><code>rest</code> <span>a rest in an instant</span></a></h3>
+<h3 id="rest"><a class="anchor" href="#rest"><code>rest</code> <span>A rest in an instant</span></a></h3>
 <p>For what gives the benefits of a rest without the hours. <code><i class="w">rest</i>(short)</code> is everything the <strong>Short Rest</strong> button does: pools that return on a Short Rest fill up, and effects that would have run out in an hour end. <code><i class="w">rest</i>(long)</code> restores Hit Points, Hit Dice and spell slots as well.</p>
 <h2 id="states"><a class="anchor" href="#states">States</a></h2>
-<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code> <span>put a state on</span></a></h3>
+<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code> <span>A state put on</span></a></h3>
 <p><code><i class="w">apply</i>(rage)</code> turns on the <a href="states.html">state</a> with that id, with everything it does and for as long as it lasts. It is always put on you: to put a condition on an enemy, say it in <code>note_en</code>.</p>
-<h3 id="end"><a class="anchor" href="#end"><code>end</code> <span>take a state off</span></a></h3>
+<h3 id="end"><a class="anchor" href="#end"><code>end</code> <span>A state taken off</span></a></h3>
 <p><code><i class="w">end</i>(rage)</code> takes off that one. With several, <code><i class="w">end</i>(blinded, deafened | count: <i class="d">1</i>)</code>, the player picks one they have. <code><i class="w">end</i>(any)</code> offers all of them.</p>
 <h2 id="attacks-spells-and-creatures"><a class="anchor" href="#attacks-spells-and-creatures">Attacks, spells and creatures</a></h2>
-<h3 id="attack"><a class="anchor" href="#attack"><code>attack</code> <span>strike</span></a></h3>
+<h3 id="attack"><a class="anchor" href="#attack"><code>attack</code> <span>A strike with a weapon</span></a></h3>
 <p><code><i class="w">attack</i>(unarmed_strike | count: <i class="d">2</i>)</code> makes the attacks at once, exactly like pressing the weapon on your sheet: every bonus counts. Name the weapon by its id. <code><i class="w">pick_attack</i>(weapon)</code> asks which of your attacks to make; <code><i class="w">pick_attack</i>(melee)</code> offers only melee ones.</p>
-<h3 id="cast"><a class="anchor" href="#cast"><code>cast</code> <span>a spell without a slot</span></a></h3>
+<h3 id="cast"><a class="anchor" href="#cast"><code>cast</code> <span>A spell cast without a slot</span></a></h3>
 <p>The button has already been paid for, so no slot is taken.</p>
 <div class="tablewrap"><table><thead><tr><th>After the <code>|</code></th><th>Means</th></tr></thead><tbody><tr><td><code>level: <i class="d">5</i></code></td><td>Cast as if with a slot of level 5.</td></tr>
 <tr><td><code>dc: <i class="d">15</i></code></td><td>The item&#39;s save DC. Without it, your own.</td></tr>
 <tr><td><code>attack: +<i class="d">7</i></code></td><td>The item&#39;s attack bonus. Without it, your own.</td></tr>
 <tr><td><code>no_concentration</code></td><td>The item holds the spell, and your Concentration stays free.</td></tr></tbody></table></div>
-<h3 id="spell_attack"><a class="anchor" href="#spell_attack"><code>spell_attack</code> <code>spell_save</code> <span>like a spell, but not one</span></a></h3>
+<h3 id="spell_attack"><a class="anchor" href="#spell_attack"><code>spell_attack</code>, <code>spell_save</code> <span>An attack or a save that works like a spell</span></a></h3>
 <div class="tablewrap"><table><thead><tr><th>Act</th><th>On a press</th></tr></thead><tbody><tr><td><code><i class="w">spell_attack</i>(<i class="d">2d6</i> fire | range: <i class="d">60</i>)</code></td><td>Rolls a spell attack and its damage.</td></tr>
 <tr><td><code><i class="w">spell_save</i>(dex | damage: <i class="d">2d6</i> fire | saved: half | dc: <i class="d">15</i>)</code></td><td>Says the save the target makes and rolls the damage.</td></tr></tbody></table></div>
-<h3 id="summons"><a class="anchor" href="#summons"><code>summons</code> <span>bring creatures</span></a></h3>
+<h3 id="summons"><a class="anchor" href="#summons"><code>summons</code> <span>Creatures brought into play</span></a></h3>
 <p><code><i class="w">summons</i>(wolf | count: <i class="d">2</i>)</code> says what appeared, with its Armor Class, Hit Points and attacks.</p>
-<h3 id="assume_form"><a class="anchor" href="#assume_form"><code>assume_form</code> <span>take a form</span></a></h3>
+<h3 id="assume_form"><a class="anchor" href="#assume_form"><code>assume_form</code> <span>A form taken</span></a></h3>
 <p><code><i class="w">assume_form</i>(wild_shape)</code> opens the list of creatures you can become. What the form allows is written in <a href="forms.html"><code>form</code></a>.</p>
 <h2 id="asking-the-player"><a class="anchor" href="#asking-the-player">Asking the player</a></h2>
-<h3 id="pick"><a class="anchor" href="#pick"><code>pick</code> <span>one of several buttons</span></a></h3>
+<h3 id="pick"><a class="anchor" href="#pick"><code>pick</code> <span>A choice of several buttons</span></a></h3>
 <p><code><i class="w">pick</i>(cube_a, cube_b | count: <i class="d">1</i>)</code> offers other buttons by their ids and runs the one chosen.</p>
-<h3 id="ask_amount"><a class="anchor" href="#ask_amount"><code>ask_amount</code> <span>a number</span></a></h3>
+<h3 id="ask_amount"><a class="anchor" href="#ask_amount"><code>ask_amount</code> <span>A number the player types in</span></a></h3>
 <p><code><i class="w">ask_amount</i>(paladin.level * <i class="d">5</i>)</code> asks for a number up to that. The acts after it read the answer as <code>x</code>.</p>
 
 <p class="next">Next: <a href="states.html">States that last</a></p>
