@@ -444,6 +444,23 @@ pre code {
 	right: 0.35rem;
 }
 
+/* what the short words of the page stand for */
+.spelled {
+	margin: 0 0 2rem;
+	font-size: 0.9rem;
+	line-height: 1.9;
+	color: var(--quiet);
+}
+.spelled a {
+	color: inherit;
+}
+.spelled span {
+	white-space: nowrap;
+}
+.spelled code {
+	color: var(--text);
+}
+
 /* ── a card: who, what is written, and what the sheet says ── */
 .card {
 	margin: 0 0 1.5rem;
