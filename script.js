@@ -124,27 +124,28 @@
 	systemDark.addEventListener('change', nameTheme);
 	nameTheme();
 
-	// on a phone the pages are a sheet over the bar at the bottom: a press beside it or Escape folds it
 	const nav = document.querySelector('.nav');
-	const phone = matchMedia('(max-width: 60rem)');
+	// under a finger the pages are a sheet over the bar at the bottom: a press beside it or Escape folds it
+	const finger = matchMedia('(pointer: coarse)');
+	const folds = matchMedia('(pointer: coarse), (max-width: 60rem)');
 	const showCurrent = () => {
 		const sheet = nav.querySelector('nav');
 		const current = nav.querySelector('[aria-current]');
-		const box = phone.matches ? sheet : nav;
+		const box = finger.matches ? sheet : nav;
 		if (nav.open && current)
 			box.scrollTop +=
 				current.getBoundingClientRect().top -
 				box.getBoundingClientRect().top -
 				box.clientHeight / 2;
 	};
-	phone.addEventListener('change', () => (nav.open = !phone.matches));
+	folds.addEventListener('change', () => (nav.open = !folds.matches));
 	nav.addEventListener('toggle', showCurrent);
 	showCurrent();
 	document.addEventListener('click', (event) => {
-		if (phone.matches && !event.target.closest('.nav')) nav.open = false;
+		if (finger.matches && !event.target.closest('.nav')) nav.open = false;
 	});
 	nav.addEventListener('keydown', (event) => {
-		if (!phone.matches || event.code !== 'Escape') return;
+		if (!finger.matches || event.code !== 'Escape') return;
 		nav.open = false;
 		nav.querySelector('summary').focus();
 	});

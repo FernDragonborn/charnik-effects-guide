@@ -94,6 +94,10 @@ header {
 	text-decoration: none;
 	white-space: nowrap;
 }
+.home i {
+	font-style: normal;
+	color: var(--accent);
+}
 .home span {
 	color: var(--quiet);
 }
@@ -548,6 +552,44 @@ thead th {
 	}
 }
 @media (max-width: 60rem) {
+	h1 {
+		font-size: 1.8rem;
+	}
+}
+@media (max-width: 60rem) and (not (pointer: coarse)) {
+	header {
+		padding: 0 1rem;
+	}
+	.page {
+		display: block;
+		padding: 0 1rem;
+	}
+	.nav {
+		position: static;
+		max-height: none;
+		padding: 0;
+		margin-top: 1rem;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+	}
+	.nav summary {
+		display: block;
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.nav nav {
+		padding: 0.4rem 0.9rem 1rem;
+	}
+	.nav li a {
+		padding-block: 0.4rem;
+	}
+	main {
+		padding-top: 1.5rem;
+	}
+}
+/* a finger, on a screen of any size, against a mouse in a narrow window */
+@media (pointer: coarse) {
 	/* what is pressed is where the thumb is: the bar stands at the bottom, and opens upwards */
 	:root {
 		--over: calc(var(--keyboard, 0px) + max(0.4rem, env(safe-area-inset-bottom)));
@@ -612,9 +654,15 @@ thead th {
 		width: var(--press);
 		height: var(--press);
 	}
+	/* the pages are out of the columns */
 	.page {
-		display: block;
+		grid-template-columns: minmax(0, 46rem) 14rem;
+		justify-content: center;
 		padding: 0 var(--side);
+	}
+	.here {
+		top: 0;
+		max-height: calc(100vh - var(--press) - 1.8rem);
 	}
 	.nav {
 		position: fixed;
@@ -658,8 +706,10 @@ thead th {
 	main {
 		padding-top: 1rem;
 	}
-	h1 {
-		font-size: 1.8rem;
+}
+@media (pointer: coarse) and (max-width: 78rem) {
+	.page {
+		grid-template-columns: minmax(0, 46rem);
 	}
 }
 @media (max-width: 40rem) {
