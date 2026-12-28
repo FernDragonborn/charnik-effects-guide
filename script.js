@@ -89,10 +89,36 @@
 		setTimeout(() => (button.textContent = 'Copy'), 1500);
 	});
 	document.addEventListener('keydown', (event) => {
-		if (event.key !== '/' || event.target.closest('input, textarea')) return;
+		const isPalette =
+			event.code === 'KeyK' && (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey;
+		if (!isPalette && (event.key !== '/' || event.target.closest('input, textarea'))) return;
 		event.preventDefault();
 		field.focus();
+		field.select();
 	});
+	if (/Mac|iPhone|iPad/.test(navigator.platform))
+		document.querySelector('.find kbd').textContent = '⌘ K';
+
+	const root = document.documentElement;
+	const themeButton = document.querySelector('.theme');
+	const systemDark = matchMedia('(prefers-color-scheme: dark)');
+	const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+	const nameTheme = () => {
+		const offered = isDark() ? 'Light theme' : 'Dark theme';
+		themeButton.setAttribute('aria-label', offered);
+		themeButton.title = offered;
+	};
+	themeButton.addEventListener('click', () => {
+		root.dataset.theme = isDark() ? 'light' : 'dark';
+		try {
+			localStorage.setItem('guide-theme', root.dataset.theme);
+		} catch {
+			// a browser that keeps nothing still changes this page
+		}
+		nameTheme();
+	});
+	systemDark.addEventListener('change', nameTheme);
+	nameTheme();
 
 	// a phone starts with the pages folded
 	const nav = document.querySelector('.nav');
