@@ -712,10 +712,13 @@ thead th {
 		grid-template-columns: minmax(0, 46rem);
 	}
 }
-@media (max-width: 40rem) {
+/* the search shares the row with the name only under a mouse */
+@media (max-width: 40rem) and (not (pointer: coarse)) {
 	.home span {
 		display: none;
 	}
+}
+@media (max-width: 40rem) {
 	.short > div {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.35rem;
