@@ -68,15 +68,21 @@
 	field.addEventListener('keydown', (event) => {
 		if (event.code === 'ArrowDown') choose(chosen + 1);
 		else if (event.code === 'ArrowUp') choose(chosen - 1);
-		else if (event.code === 'Enter') {
-			const link = list.children[chosen]?.querySelector('a');
-			if (link) location.href = link.href;
-			close();
-		} else if (event.code === 'Escape') {
+		else if (event.code === 'Escape') {
 			field.value = '';
 			close();
 		} else return;
 		event.preventDefault();
+	});
+	// Enter, and the search key of a phone's keyboard, which names no physical key to a `keydown`
+	field.form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const link = list.children[chosen]?.querySelector('a');
+		if (!link) return;
+		close();
+		// or the phone's keyboard stays over what was opened
+		field.blur();
+		location.href = link.href;
 	});
 	const close = () => {
 		list.hidden = true;

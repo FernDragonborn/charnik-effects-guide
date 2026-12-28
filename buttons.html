@@ -14,7 +14,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <header>
 <a class="home" href="index.html"><b>Char<i>nik</i></b> <span>the author's guide</span></a>
-<div class="tools"><div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>Ctrl K</kbd><ul id="found" role="listbox" hidden></ul></div>
+<div class="tools"><form class="find" role="search" action="words.html"><input id="find" type="search" enterkeyhint="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>Ctrl K</kbd><ul id="found" role="listbox" hidden></ul></form>
 <button type="button" class="theme" aria-label="Dark theme" title="Dark theme"><svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
 </header>
 <div class="page">
@@ -63,7 +63,7 @@ cast(fireball | level: 2 + x | dc: 15)">Copy</button></div><h2 id="healing-and-h
 <tr><td><code><i class="w">roll</i>(<i class="d">1d10</i> | spend_on: success)</code></td><td>Rolls, then asks whether it helped. The use is spent only if it did (Tactical Mind).</td></tr></tbody></table></div>
 <p>To do one thing on a success and another on a failure, ask about the roll:</p>
 <div class="code"><pre><code><i class="k">if</i> <i class="w">roll</i>(save.con) &gt;= <i class="d">11</i> <i class="k">then</i> exhaustion:-<i class="d">1</i> <i class="k">else</i> exhaustion:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="if roll(save.con) &gt;= 11 then exhaustion:-1 else exhaustion:+1">Copy</button></div><h3 id="reroll"><a class="anchor" href="#reroll"><code>reroll</code> <span>The last roll made again</span></a></h3>
-<div class="tablewrap"><table class="fitted"><thead><tr><th>Act</th><th>On a press</th></tr></thead><tbody><tr><td><code><i class="w">reroll</i>(d20_test | keep: new)</code></td><td>The last d20 is rolled again and the new result stands (Heroic Inspiration). <code>keep: higher</code> keeps the better, <code>keep: any</code> lets you pick.</td></tr>
+<div class="tablewrap"><table class="fitted"><thead><tr><th>Act</th><th>On a press</th></tr></thead><tbody><tr><td><code><i class="w">reroll</i>(d20 | keep: new)</code></td><td>The last d20 is rolled again and the new result stands (Heroic Inspiration). <code>keep: higher</code> keeps the better, <code>keep: any</code> lets you pick.</td></tr>
 <tr><td><code><i class="w">reroll</i>(save | +fighter.level)</code></td><td>Asks which save you failed and makes it again with a bonus (Indomitable).</td></tr>
 <tr><td><code><i class="w">reroll</i>(damage | count: <i class="d">2</i>)</code></td><td>Rolls up to two of the last damage dice again, the worst first.</td></tr></tbody></table></div>
 <h3 id="add_to_roll"><a class="anchor" href="#add_to_roll"><code>add_to_roll</code> <span>A bonus after the roll</span></a></h3>

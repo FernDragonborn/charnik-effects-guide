@@ -14,7 +14,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <header>
 <a class="home" href="index.html"><b>Char<i>nik</i></b> <span>the author's guide</span></a>
-<div class="tools"><div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>Ctrl K</kbd><ul id="found" role="listbox" hidden></ul></div>
+<div class="tools"><form class="find" role="search" action="words.html"><input id="find" type="search" enterkeyhint="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>Ctrl K</kbd><ul id="found" role="listbox" hidden></ul></form>
 <button type="button" class="theme" aria-label="Dark theme" title="Dark theme"><svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
 </header>
 <div class="page">
@@ -48,9 +48,9 @@ when turn.ends and attacks.spent == 0 then can end(rage)">Copy</button></div><p>
 <p>What one effect does never sets off another, so two of them cannot go round forever.</p>
 <h2 id="let-a-die-decide"><a class="anchor" href="#let-a-die-decide">Let a die decide</a></h2>
 <p>Roll, and give each result what it brings. A number stands for itself, <code><i class="d">2</i>..<i class="d">5</i></code> for a range:</p>
-<div class="code"><pre><code><i class="k">when</i> slot.spent <i class="k">then</i> <i class="w">roll</i>(d4 | slot.level<span class="arrow">-&gt;</span>not_spent)
-<i class="k">when</i> last_charge <i class="k">then</i> <i class="w">roll</i>(d20 | <i class="d">1</i><span class="arrow">-&gt;</span>destroyed, <i class="d">20</i><span class="arrow">-&gt;</span><i class="w">regain</i>(charges: <i class="d">1d8</i> + <i class="d">1</i>))</code></pre><button type="button" class="copy" data-copy="when slot.spent then roll(d4 | slot.level-&gt;not_spent)
-when last_charge then roll(d20 | 1-&gt;destroyed, 20-&gt;regain(charges: 1d8 + 1))">Copy</button></div><p>The first is the Boon of Spell Recall: if a d4 shows the level of the slot, the slot is not spent.</p>
+<div class="code"><pre><code><i class="k">when</i> slot.spent <i class="k">then</i> <i class="w">roll</i>(<i class="d">1d4</i> | slot.level<span class="arrow">-&gt;</span>not_spent)
+<i class="k">when</i> last_charge <i class="k">then</i> <i class="w">roll</i>(<i class="d">1d20</i> | <i class="d">1</i><span class="arrow">-&gt;</span>destroyed, <i class="d">20</i><span class="arrow">-&gt;</span><i class="w">regain</i>(charges: <i class="d">1d8</i> + <i class="d">1</i>))</code></pre><button type="button" class="copy" data-copy="when slot.spent then roll(1d4 | slot.level-&gt;not_spent)
+when last_charge then roll(1d20 | 1-&gt;destroyed, 20-&gt;regain(charges: 1d8 + 1))">Copy</button></div><p>The first is the Boon of Spell Recall: if a d4 shows the level of the slot, the slot is not spent.</p>
 
 <p class="next">Next: <a href="formulas.html">Numbers that grow</a></p>
 </main>
