@@ -38,8 +38,11 @@
 * {
 	box-sizing: border-box;
 }
-html {
-	scroll-padding-top: calc(var(--bar) + 1rem);
+/* on what is scrolled to, never on the page: a page's own padding covers the search field in the bar, and the
+   browser scrolls the page up to uncover it */
+main,
+main [id] {
+	scroll-margin-top: calc(var(--bar) + 1rem);
 }
 body {
 	margin: 0;

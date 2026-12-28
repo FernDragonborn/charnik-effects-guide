@@ -19,7 +19,11 @@
 		const items = [...list.children];
 		chosen = items.length ? (index + items.length) % items.length : -1;
 		items.forEach((item, at) => item.setAttribute('aria-selected', String(at === chosen)));
-		items[chosen]?.scrollIntoView({ block: 'nearest' });
+		const item = items[chosen];
+		// the list alone: `scrollIntoView` moves the page under it too
+		if (item && item.offsetTop < list.scrollTop) list.scrollTop = item.offsetTop;
+		else if (item && item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight)
+			list.scrollTop = item.offsetTop + item.offsetHeight - list.clientHeight;
 		if (items[chosen]) field.setAttribute('aria-activedescendant', items[chosen].id);
 	};
 	const show = () => {
@@ -93,7 +97,7 @@
 			event.code === 'KeyK' && (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey;
 		if (!isPalette && (event.key !== '/' || event.target.closest('input, textarea'))) return;
 		event.preventDefault();
-		field.focus();
+		field.focus({ preventScroll: true });
 		field.select();
 	});
 	if (/Mac|iPhone|iPad/.test(navigator.platform))
