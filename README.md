@@ -1,6 +1,6 @@
 # Effects: the author's guide
 
-How to write effects for [Charnik](https://github.com/FernDragonborn/charnik), a character tracker for D&D: lines to copy,
+How to write effects for [Charnik](https://github.com/FernDragonborn/charnik), a character tracker for D&D: effects to copy,
 every word of the language, and examples that show a character sheet before and after.
 
 **Read it: <https://ferndragonborn.github.io/charnik-effects-guide/>**

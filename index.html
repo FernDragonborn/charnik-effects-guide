@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charnik: the author's guide</title>
-<meta name="description" content="An effect is a short line that changes your character sheet by itself. You can write one in the next two minutes.">
+<meta name="description" content="An effect is a few words that change your character sheet by themselves. You can write one in the next two minutes.">
 <link rel="stylesheet" href="style.css">
 <script src="search.js" defer></script>
 <script src="script.js" defer></script>
@@ -16,11 +16,11 @@
 <div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>/</kbd><ul id="found" role="listbox" hidden></ul></div>
 </header>
 <div class="page">
-<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html" aria-current="page">Write your first effect</a></li><li><a href="lines.html">Lines to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-a-line.html">How to read a line</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html" aria-current="page">Write your first effect</a></li><li><a href="effects-to-copy.html">Effects to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-an-effect.html">How to read an effect</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
 <main id="text">
 <h1>Write your first effect</h1>
-<p class="about">An effect is a short line that changes your character sheet by itself. You can write one in the next two minutes.</p>
-<p>You found a ring at the table, and the GM says: “It gives you +1 to Armor Class and Resistance to fire.” In Charnik that is one line:</p>
+<p class="about">An effect is a few words that change your character sheet by themselves. You can write one in the next two minutes.</p>
+<p>You found a ring at the table, and the GM says: “It gives you +1 to Armor Class and Resistance to fire.” In Charnik that is two effects, with <code>;</code> between them:</p>
 <figure class="card"><figcaption>Fighter 1, Dex 14</figcaption><div class="code"><pre><code>ac:+<i class="d">1</i>; <i class="w">resist</i>(fire)</code></pre><button type="button" class="copy" data-copy="ac:+1; resist(fire)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Armor Class</th><td>12</td><td>13</td></tr><tr><th scope="row">Resistances</th><td>none</td><td>fire</td></tr></tbody></table></figure><p>From then on the sheet counts the ring for you, and pointing at your Armor Class shows where the extra 1 came from.</p>
 <h2 id="try-it"><a class="anchor" href="#try-it">Try it</a></h2>
 <ol>
@@ -30,9 +30,9 @@
 <li>Press <strong>Save homebrew</strong>.</li>
 <li>On your character&#39;s sheet, add the ring to the <strong>Inventory</strong> and equip it. Your Armor Class goes up.</li>
 </ol>
-<p>If a line has a slip in it, Charnik says so under the field as you write. Try <code>ac:<i class="d">1</i></code> to see it.</p>
+<p>If an effect has a slip in it, Charnik says so under the field as you write. Try <code>ac:<i class="d">1</i></code> to see it.</p>
 <p>To give an existing item something more, open it in the Compendium and choose <strong>Edit compendium</strong>, then <strong>Editor</strong>. An entry that came with Charnik stays as it was, and yours is saved beside it.</p>
-<h2 id="three-kinds-of-line"><a class="anchor" href="#three-kinds-of-line">Three kinds of line</a></h2>
+<h2 id="three-kinds-of-effect"><a class="anchor" href="#three-kinds-of-effect">Three kinds of effect</a></h2>
 <p>Nearly everything you will write is one of these.</p>
 <p><strong>Change a number or a roll:</strong> its name, a colon, and the change.</p>
 <div class="code"><pre><code>speed:+<i class="d">10</i>
@@ -41,21 +41,21 @@ save.dex:advantage">Copy</button></div><p><strong>Give something:</strong> a wor
 <div class="code"><pre><code><i class="w">resist</i>(fire, cold)
 <i class="w">grant_proficiency</i>(check.stealth)</code></pre><button type="button" class="copy" data-copy="resist(fire, cold)
 grant_proficiency(check.stealth)">Copy</button></div><p><strong>Do either only sometimes:</strong> <code><i class="k">if</i></code>, a question about the character, <code><i class="k">then</i></code>.</p>
-<div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if not wearing_armor then speed:+10">Copy</button></div><p>Put <code>;</code> between two lines that belong to the same item, feature or spell.</p>
-<aside class="note"><p>You need no programming for this. Charnik reads a line and either understands it or tells you it did not. Nothing you write here can break a character.</p>
+<div class="code"><pre><code><i class="k">if</i> <i class="k">not</i> wearing_armor <i class="k">then</i> speed:+<i class="d">10</i></code></pre><button type="button" class="copy" data-copy="if not wearing_armor then speed:+10">Copy</button></div><p>An item, a feature or a spell can have as many effects as it needs. Put <code>;</code> between them: everything up to a <code>;</code> is one effect.</p>
+<aside class="note"><p>You need no programming for this. Charnik reads an effect and either understands it or tells you it did not. Nothing you write here can break a character.</p>
 </aside><h2 id="where-to-go-now"><a class="anchor" href="#where-to-go-now">Where to go now</a></h2>
 <p>Do not read this guide in order. Find what you need and go back to your game:</p>
 <ul>
-<li><strong>You know what it should do.</strong> <a href="lines.html">Lines to copy</a> has ready lines for the common needs.</li>
+<li><strong>You know what it should do.</strong> <a href="effects-to-copy.html">Effects to copy</a> has them ready for the common needs.</li>
 <li><strong>You saw a word and wonder what it does.</strong> Type it into the search at the top, or look in <a href="words.html">All the words</a>.</li>
 <li><strong>It should happen on a press</strong>, like drinking a potion: <a href="buttons.html">Buttons to press</a>.</li>
-<li><strong>Your line does nothing.</strong> <a href="nothing-happens.html">When an effect does nothing</a> goes through the usual reasons.</li>
+<li><strong>Your effect does nothing.</strong> <a href="nothing-happens.html">When an effect does nothing</a> goes through the usual reasons.</li>
 </ul>
 <p>This guide is about Charnik 0.10 and later.</p>
 
-<p class="next">Next: <a href="lines.html">Lines to copy</a></p>
+<p class="next">Next: <a href="effects-to-copy.html">Effects to copy</a></p>
 </main>
-<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#try-it">Try it</a></li><li class="d2"><a href="#three-kinds-of-line">Three kinds of line</a></li><li class="d2"><a href="#where-to-go-now">Where to go now</a></li></ul></nav>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#try-it">Try it</a></li><li class="d2"><a href="#three-kinds-of-effect">Three kinds of effect</a></li><li class="d2"><a href="#where-to-go-now">Where to go now</a></li></ul></nav>
 </div>
 </body>
 </html>
