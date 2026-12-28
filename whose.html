@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Whose number it is | Charnik: the author's guide</title>
-<meta name="description" content="The word before a name. The character, this item, this creature, the target, or whatever the entry itself is.">
+<meta name="description" content="The word before a name. The character, this item, this creature, the target, whoever cast it, or whatever the entry itself is.">
 <script>try{const kept=localStorage.getItem('guide-theme');if(kept)document.documentElement.dataset.theme=kept}catch{}</script>
 <link rel="stylesheet" href="style.css">
 <script src="search.js" defer></script>
@@ -22,12 +22,13 @@
 <script>if (matchMedia('(pointer: coarse), (max-width: 60rem)').matches) document.querySelector('.nav').open = false;</script>
 <main id="text">
 <h1>Whose number it is</h1>
-<p class="about">The word before a name. The character, this item, this creature, the target, or whatever the entry itself is.</p>
-<dl class="short"><div><dt>Add 1 to attack rolls with this weapon alone</dt><dd><div class="code"><pre><code>item.attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="item.attack:+1">Copy</button></div></dd></div><div><dt>Add 1 to every attack roll of the character</dt><dd><div class="code"><pre><code>attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="attack:+1">Copy</button></div></dd></div><div><dt>Add 2 to the Armor Class of this creature</dt><dd><div class="code"><pre><code>monster.ac:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="monster.ac:+2">Copy</button></div></dd></div><div><dt>The target makes a save when you hit</dt><dd><div class="code"><pre><code><i class="k">when</i> attack.weapon.hit <i class="k">then</i> <i class="k">can</i> target.save(con | dc: pc.dc | failed<span class="arrow">-&gt;</span>prone)</code></pre><button type="button" class="copy" data-copy="when attack.weapon.hit then can target.save(con | dc: pc.dc | failed-&gt;prone)">Copy</button></div></dd></div><div><dt>Add 2 to the damage of this spell alone</dt><dd><div class="code"><pre><code>entry.damage:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="entry.damage:+2">Copy</button></div></dd></div></dl><p class="spelled"><a href="reading-an-effect.html#short-words">Short words here</a>: <span><code>pc</code> Player Character</span>, <span><code>ac</code> Armor Class</span>, <span><code>dc</code> Difficulty Class</span>, <span><code>hp</code> Hit Points</span>, <span><code>str</code> Strength</span>, <span><code>con</code> Constitution</span>, <span><code>mod</code> Modifier</span>.</p><p>A name can have a word before it that says whose number it is. Without one, it is the character&#39;s.</p>
+<p class="about">The word before a name. The character, this item, this creature, the target, whoever cast it, or whatever the entry itself is.</p>
+<dl class="short"><div><dt>Add 1 to attack rolls with this weapon alone</dt><dd><div class="code"><pre><code>item.attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="item.attack:+1">Copy</button></div></dd></div><div><dt>Add 1 to every attack roll of the character</dt><dd><div class="code"><pre><code>attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="attack:+1">Copy</button></div></dd></div><div><dt>Add 2 to the Armor Class of this creature</dt><dd><div class="code"><pre><code>monster.ac:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="monster.ac:+2">Copy</button></div></dd></div><div><dt>The target makes a save when you hit</dt><dd><div class="code"><pre><code><i class="k">when</i> attack.weapon.hit <i class="k">then</i> <i class="k">can</i> target.save(con | dc: pc.dc | failed<span class="arrow">-&gt;</span>prone)</code></pre><button type="button" class="copy" data-copy="when attack.weapon.hit then can target.save(con | dc: pc.dc | failed-&gt;prone)">Copy</button></div></dd></div><div><dt>Whoever has this state adds the caster's Charisma to saves</dt><dd><div class="code"><pre><code>save:+caster.cha.mod</code></pre><button type="button" class="copy" data-copy="save:+caster.cha.mod">Copy</button></div></dd></div><div><dt>Add 2 to the damage of this spell alone</dt><dd><div class="code"><pre><code>entry.damage:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="entry.damage:+2">Copy</button></div></dd></div></dl><p class="spelled"><a href="reading-an-effect.html#short-words">Short words here</a>: <span><code>pc</code> Player Character</span>, <span><code>ac</code> Armor Class</span>, <span><code>dc</code> Difficulty Class</span>, <span><code>hp</code> Hit Points</span>, <span><code>str</code> Strength</span>, <span><code>con</code> Constitution</span>, <span><code>wis</code> Wisdom</span>, <span><code>cha</code> Charisma</span>, <span><code>mod</code> Modifier</span>, <span><code>temp</code> Temporary</span>.</p><p>A name can have a word before it that says whose number it is. Without one, it is the character&#39;s.</p>
 <div class="tablewrap"><table class="brief"><thead><tr><th>Before the name</th><th>Whose it is</th></tr></thead><tbody><tr><td><code>pc.</code></td><td>The Player Character&#39;s. The same as writing nothing.</td></tr>
 <tr><td><code>item.</code></td><td>Of the very item the effect is written on.</td></tr>
 <tr><td><code>monster.</code></td><td>Of the creature whose entry it is written on.</td></tr>
 <tr><td><code>target.</code></td><td>Of whoever you attack.</td></tr>
+<tr><td><code>caster.</code></td><td>Of whoever cast the spell or put the state on.</td></tr>
 <tr><td><code>entry.</code></td><td>Of the entry it is written on, whatever that is.</td></tr></tbody></table></div>
 <h2 id="pc"><a class="anchor" href="#pc"><code>pc</code> <span>The Player Character</span></a></h2>
 <p><code>pc.ac:+<i class="d">1</i></code> and <code>ac:+<i class="d">1</i></code> are one effect, so write the shorter. The longer one is there for when both the character and something else are in one line.</p>
@@ -44,6 +45,13 @@ monster.attack:+monster.str.mod
 monster.damage.fire:+1d6">Copy</button></div><p><code>monster.str.mod</code> and the other abilities are the scores printed on the entry. A name with nothing before it is still the character: whoever is in the creature&#39;s form.</p>
 <h2 id="target"><a class="anchor" href="#target"><code>target</code> <span>Whoever you attack</span></a></h2>
 <p>The sheet does not hold the target, so it says what the target has to do and the table does it. For now the one thing to ask is <a href="attacks.html#on-a-hit-or-a-miss">a saving throw</a>.</p>
+<h2 id="caster"><a class="anchor" href="#caster"><code>caster</code> <span>Whoever cast it</span></a></h2>
+<p>For a spell or a state that lands on somebody else. <code>cha.mod</code> is the Charisma of whoever <strong>has</strong> the effect, <code>caster.cha.mod</code> of whoever <strong>made</strong> it:</p>
+<div class="code"><pre><code><i class="k">when</i> turn.starts <i class="k">then</i> <i class="w">temp_hp</i>(caster.spell.mod)
+save:+caster.cha.mod</code></pre><button type="button" class="copy" data-copy="when turn.starts then temp_hp(caster.spell.mod)
+save:+caster.cha.mod">Copy</button></div><p>Any number of a character can stand after it: <code>caster.spell.dc</code>, <code>caster.level</code>, <code>caster.paladin.level</code>. On yourself it is your own number. Shared with the table, it leaves with the number already worked out. A state you put on by hand asks you for the number, since only the other player knows it.</p>
+<p>What ends a state can read it too, in the column <code>ends_on</code>: <code>turn.ends(save.wis | dc: caster.spell.dc)</code>.</p>
+<p>It is a number to read. Nothing you wear or cast moves it, so <code>caster.spell.dc:+<i class="d">1</i></code> is not an effect.</p>
 <h2 id="entry"><a class="anchor" href="#entry"><code>entry</code> <span>Whatever this is</span></a></h2>
 <p>One word that fits every entry. It means what the entry is, so an effect copied from one entry to another still speaks of the right one:</p>
 <div class="tablewrap"><table class="brief"><thead><tr><th>On</th><th><code>entry.</code> is</th></tr></thead><tbody><tr><td>an item</td><td><code>item.</code></td></tr>
@@ -55,7 +63,7 @@ monster.damage.fire:+1d6">Copy</button></div><p><code>monster.str.mod</code> and
 
 <p class="next">Next: <a href="reading-an-effect.html">How to read an effect</a></p>
 </main>
-<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#pc"><code>pc</code></a></li><li class="d2"><a href="#item"><code>item</code></a></li><li class="d2"><a href="#monster"><code>monster</code></a></li><li class="d2"><a href="#target"><code>target</code></a></li><li class="d2"><a href="#entry"><code>entry</code></a></li></ul></nav>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#pc"><code>pc</code></a></li><li class="d2"><a href="#item"><code>item</code></a></li><li class="d2"><a href="#monster"><code>monster</code></a></li><li class="d2"><a href="#target"><code>target</code></a></li><li class="d2"><a href="#caster"><code>caster</code></a></li><li class="d2"><a href="#entry"><code>entry</code></a></li></ul></nav>
 </div>
 </body>
 </html>
