@@ -31,7 +31,7 @@
 <li>If it is, damage goes up. By how much is in <code>step</code>: the <code>|</code> divides what is looked up from the table, and <code><i class="d">1</i><span class="arrow">-&gt;</span><i class="d">2</i></code> reads “from level 1, 2”.</li>
 </ul>
 <h2 id="the-signs"><a class="anchor" href="#the-signs">The signs</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Sign</th><th>Read it as</th><th>Example</th></tr></thead><tbody><tr><td><code>;</code></td><td>and also (the next effect)</td><td><code>ac:+<i class="d">1</i>; save:+<i class="d">1</i></code></td></tr>
+<div class="tablewrap"><table class="brief"><thead><tr><th>Sign</th><th>Read it as</th><th>Example</th></tr></thead><tbody><tr><td><code>;</code></td><td>and also (the next effect)</td><td><code>ac:+<i class="d">1</i>; save:+<i class="d">1</i></code></td></tr>
 <tr><td><code>:</code></td><td>is, or changes by</td><td><code>ac:+<i class="d">1</i></code>, <code>count: <i class="d">2</i></code></td></tr>
 <tr><td><code>.</code></td><td>its</td><td><code>save.dex</code>, <code>monk.level</code></td></tr>
 <tr><td><code>( )</code></td><td>about this</td><td><code><i class="w">resist</i>(fire)</code></td></tr>
@@ -41,7 +41,7 @@
 <tr><td><code>..</code></td><td>up to</td><td><code><i class="w">crit</i>(<i class="d">19</i>..<i class="d">20</i>)</code></td></tr></tbody></table></div>
 <h2 id="short-words"><a class="anchor" href="#short-words">Short words</a></h2>
 <p>The rules shorten some names, and so does an effect. Each page says at the top which of these it uses.</p>
-<div class="tablewrap"><table><thead><tr><th>Short</th><th>Stands for</th></tr></thead><tbody><tr><td><code>pc</code></td><td>Player Character, the one whose sheet it is.</td></tr>
+<div class="tablewrap"><table class="brief"><thead><tr><th>Short</th><th>Stands for</th></tr></thead><tbody><tr><td><code>pc</code></td><td>Player Character, the one whose sheet it is.</td></tr>
 <tr><td><code>ac</code></td><td>Armor Class, the number an attack roll has to reach to hit.</td></tr>
 <tr><td><code>dc</code></td><td>Difficulty Class, the number a check or a saving throw has to reach.</td></tr>
 <tr><td><code>hp</code></td><td>Hit Points, how much damage a creature can take.</td></tr>
@@ -60,7 +60,7 @@
 <p><strong>Names are ids</strong>, in small letters with <code>_</code> for a space: Sleight of Hand is <code>sleight_of_hand</code>, Potion of Healing <code>potion_of_healing</code>. The id of any entry is in its <code>id</code> column, and the editor offers it as you type.</p>
 <p><strong>Spaces and line breaks are up to you.</strong> Only <code>;</code> ends an effect, so break a long one wherever it helps. Inside brackets a <code>;</code> parts what the brackets hold: <code><i class="k">if</i> bloodied <i class="k">then</i> (ac:+<i class="d">1</i>; speed:+<i class="d">10</i>)</code> is still one effect.</p>
 <h2 id="where-effects-are-written"><a class="anchor" href="#where-effects-are-written">Where effects are written</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Table</th><th>Its <code>effects</code> hold</th></tr></thead><tbody><tr><td>classes and their features, species, feats, options</td><td>Always, from the level that gives them.</td></tr>
+<div class="tablewrap"><table class=""><thead><tr><th>Table</th><th>Its <code>effects</code> hold</th></tr></thead><tbody><tr><td>classes and their features, species, feats, options</td><td>Always, from the level that gives them.</td></tr>
 <tr><td>items</td><td>While the item is equipped, and attuned if it needs it.</td></tr>
 <tr><td>spells</td><td>While the spell lasts.</td></tr>
 <tr><td>states (the table <code>effects</code>)</td><td>While the state is on.</td></tr></tbody></table></div>

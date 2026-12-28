@@ -39,11 +39,11 @@ if attacked.ranged then ac:+2">Copy</button></div><p>Charnik does not roll for y
 <p><code><i class="w">block</i>(attacked.advantage)</code> says that no attack against you can have Advantage at all (Elusive).</p>
 <h2 id="damage_taken"><a class="anchor" href="#damage_taken"><code>damage_taken</code> <span>Change to the damage you take</span></a></h2>
 <p>It is counted before Resistance halves what is left, and never turns damage into healing. With a type: <code>damage_taken.fire:-<i class="d">5</i></code>.</p>
-<div class="tablewrap"><table><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code>healing_received:+<i class="d">2</i></code></td><td>Each time you regain Hit Points, 2 more.</td></tr>
+<div class="tablewrap"><table class="fitted"><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code>healing_received:+<i class="d">2</i></code></td><td>Each time you regain Hit Points, 2 more.</td></tr>
 <tr><td><code>temp_hp_gained:+<i class="d">2</i></code></td><td>Each time you gain Temporary Hit Points, 2 more.</td></tr>
 <tr><td><code>hit_dice:+<i class="d">1</i></code></td><td>Each Hit Die you spend on a rest heals 1 more.</td></tr></tbody></table></div>
 <h2 id="getting-through-somebody-elses-defenses"><a class="anchor" href="#getting-through-somebody-elses-defenses">Getting through somebody else&#39;s defenses</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code><i class="w">ignore_resist</i>(fire)</code></td><td>Your Fire damage ignores Resistance. The damage roll says so, for whoever counts the target&#39;s Hit Points.</td></tr>
+<div class="tablewrap"><table class="fitted"><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code><i class="w">ignore_resist</i>(fire)</code></td><td>Your Fire damage ignores Resistance. The damage roll says so, for whoever counts the target&#39;s Hit Points.</td></tr>
 <tr><td><code><i class="w">ignore_immune</i>(poison)</code></td><td>The same for Immunity.</td></tr></tbody></table></div>
 <h2 id="keeps_concentration"><a class="anchor" href="#keeps_concentration"><code>keeps_concentration</code> <span>Concentration that damage cannot break</span></a></h2>
 <p>Taking damage while you concentrate asks for a Constitution save. For the spells named here it does not. To make the save easier and not skip it, write <code>save.concentration:advantage</code>.</p>

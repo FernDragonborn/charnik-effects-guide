@@ -533,6 +533,20 @@ thead th {
 	min-width: 11rem;
 	width: 40%;
 }
+.tablewrap .brief :is(td, th):first-child {
+	width: 1%;
+	min-width: 0;
+	padding-right: 1.75rem;
+	white-space: nowrap;
+}
+@media (min-width: 40.01rem) {
+	.tablewrap .fitted :is(td, th):first-child {
+		width: 1%;
+		min-width: 0;
+		padding-right: 1.75rem;
+		white-space: nowrap;
+	}
+}
 .row th {
 	width: 11rem;
 	vertical-align: middle;

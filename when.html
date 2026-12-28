@@ -34,7 +34,7 @@
 <i class="k">when</i> turn.ends <i class="k">and</i> attacks.spent == <i class="d">0</i> <i class="k">then</i> <i class="k">can</i> <i class="w">end</i>(rage)</code></pre><button type="button" class="copy" data-copy="when turn.starts and bloodied and hp.left &gt;= 1 then heal(5 + con.mod)
 when turn.ends and attacks.spent == 0 then can end(rage)">Copy</button></div><p>The first is Heroic Rally of the Champion. “Bloodied” alone would also heal a character who lies at 0, so it asks for 1 Hit Point too.</p>
 <h2 id="the-moments"><a class="anchor" href="#the-moments">The moments</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Moment</th><th>When it is</th></tr></thead><tbody><tr><td><code>turn.starts</code>, <code>turn.ends</code></td><td>Your turn, in a fight.</td></tr>
+<div class="tablewrap"><table class=""><thead><tr><th>Moment</th><th>When it is</th></tr></thead><tbody><tr><td><code>turn.starts</code>, <code>turn.ends</code></td><td>Your turn, in a fight.</td></tr>
 <tr><td><code>initiative</code></td><td>A fight begins.</td></tr>
 <tr><td><code>short_rest</code>, <code>long_rest</code></td><td>You finish the rest.</td></tr>
 <tr><td><code>damage_taken</code></td><td>You take damage. <code>damage_taken</code> is also the number: <code><i class="k">can</i> <i class="w">roll</i>(damage_taken)</code>.</td></tr>

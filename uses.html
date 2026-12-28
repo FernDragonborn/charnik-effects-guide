@@ -33,7 +33,7 @@
 </ul>
 <p>This only counts. What a use <strong>does</strong> is a button, and it names the pool that pays for it: <a href="buttons.html">Buttons to press</a>.</p>
 <h2 id="regain"><a class="anchor" href="#regain"><code>regain</code> <span>The moment uses come back</span></a></h2>
-<div class="tablewrap"><table><thead><tr><th><code>regain:</code></th><th>The uses come back</th></tr></thead><tbody><tr><td><code>short</code></td><td>All, on a Short Rest or a Long Rest.</td></tr>
+<div class="tablewrap"><table class="brief"><thead><tr><th><code>regain:</code></th><th>The uses come back</th></tr></thead><tbody><tr><td><code>short</code></td><td>All, on a Short Rest or a Long Rest.</td></tr>
 <tr><td><code>long</code></td><td>All, on a Long Rest only.</td></tr>
 <tr><td><code>short_one</code></td><td>One on a Short Rest, all on a Long Rest (Rage, Second Wind, Channel Divinity).</td></tr>
 <tr><td><code>dawn</code>, <code>dusk</code></td><td>When you press <strong>Dawn</strong> or <strong>Dusk</strong> in the app. A rest does not do it: a wand waits for the sun, not for your sleep.</td></tr>
@@ -47,7 +47,7 @@
 <div class="code"><pre><code><i class="w">grant_resource</i>(misty_step: <i class="d">1</i> | regain: long | spell: misty_step)</code></pre><button type="button" class="copy" data-copy="grant_resource(misty_step: 1 | regain: long | spell: misty_step)">Copy</button></div><h2 id="grant_dice"><a class="anchor" href="#grant_dice"><code>grant_dice</code> <span>Dice the character has, with a button to roll them</span></a></h2>
 <p>Dice that belong to the character and not to one weapon: Sneak Attack, Bardic Inspiration, the extra damage of Hunter&#39;s Mark. They stand on the sheet as a button that rolls them. The name has to end in <code>_dice</code>.</p>
 <figure class="card"><figcaption>Rogue 5</figcaption><div class="code"><pre><code><i class="w">grant_dice</i>(sneak_attack_dice: <i class="w">ceil</i>(rogue.level / <i class="d">2</i>)d6 | once: turn)</code></pre><button type="button" class="copy" data-copy="grant_dice(sneak_attack_dice: ceil(rogue.level / 2)d6 | once: turn)">Copy</button></div><table><thead><tr><th scope="col">On the sheet</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Sneak attack dice</th><td>none</td><td>3d6</td></tr></tbody></table></figure><p><code>once: turn</code> marks them used after a roll until your next turn. It reminds and does not forbid: Sneak Attack works again on somebody else&#39;s turn.</p>
-<div class="tablewrap"><table><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code><i class="k">if</i> attack.weapon <i class="k">then</i> damage:+hex_dice</code></td><td>The dice you granted are added to this damage by themselves.</td></tr>
+<div class="tablewrap"><table class=""><thead><tr><th>Write</th><th>On the sheet</th></tr></thead><tbody><tr><td><code><i class="k">if</i> attack.weapon <i class="k">then</i> damage:+hex_dice</code></td><td>The dice you granted are added to this damage by themselves.</td></tr>
 <tr><td><code>sneak_attack_dice.count:+<i class="d">1</i></code></td><td>One die more in a pool another row gives.</td></tr>
 <tr><td><code><i class="w">at_least</i>(bardic_inspiration_dice: d10)</code></td><td>The dice become d10, unless they are bigger already.</td></tr></tbody></table></div>
 
