@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose number it is | Charnik: the author's guide</title>
+<meta name="description" content="The word before a name. The character, this item, this creature, the target, or whatever the entry itself is.">
+<script>try{const kept=localStorage.getItem('guide-theme');if(kept)document.documentElement.dataset.theme=kept}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="home" href="index.html"><b>Charnik</b> <span>the author's guide</span></a>
+<div class="find"><input id="find" type="search" placeholder="Find a word or a need" aria-label="Find a word or a need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found"><kbd>Ctrl K</kbd><ul id="found" role="listbox" hidden></ul></div>
+<button type="button" class="theme" aria-label="Dark theme" title="Dark theme"><svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+</header>
+<div class="page">
+<details class="nav" open><summary>Pages</summary><nav aria-label="Pages"><section><h2>Start</h2><ul><li><a href="index.html">Write your first effect</a></li><li><a href="effects-to-copy.html">Effects to copy</a></li><li><a href="words.html">All the words</a></li></ul></section><section><h2>Change a number</h2><ul><li><a href="armor-class.html">Armor Class and Hit Points</a></li><li><a href="speed-senses.html">Speed, senses and size</a></li><li><a href="checks-saves.html">Scores, checks and saves</a></li><li><a href="attacks.html">Attacks and damage</a></li><li><a href="defenses.html">Being attacked and hurt</a></li><li><a href="spells.html">Spells and casting</a></li></ul></section><section><h2>Give something</h2><ul><li><a href="proficiency.html">Proficiency</a></li><li><a href="uses.html">Uses and dice</a></li><li><a href="buttons.html">Buttons to press</a></li><li><a href="states.html">States that last</a></li><li><a href="items.html">Magic items</a></li><li><a href="forms.html">Taking another form</a></li></ul></section><section><h2>Make it depend</h2><ul><li><a href="if.html">Only sometimes: if</a></li><li><a href="when.html">When something happens: when</a></li><li><a href="formulas.html">Numbers that grow</a></li><li><a href="whose.html" aria-current="page">Whose number it is</a></li></ul></section><section><h2>When you are stuck</h2><ul><li><a href="reading-an-effect.html">How to read an effect</a></li><li><a href="nothing-happens.html">When an effect does nothing</a></li></ul></section></nav></details>
+<main id="text">
+<h1>Whose number it is</h1>
+<p class="about">The word before a name. The character, this item, this creature, the target, or whatever the entry itself is.</p>
+<dl class="short"><div><dt>Add 1 to attack rolls with this weapon alone</dt><dd><div class="code"><pre><code>item.attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="item.attack:+1">Copy</button></div></dd></div><div><dt>Add 1 to every attack roll of the character</dt><dd><div class="code"><pre><code>attack:+<i class="d">1</i></code></pre><button type="button" class="copy" data-copy="attack:+1">Copy</button></div></dd></div><div><dt>Add 2 to the Armor Class of this creature</dt><dd><div class="code"><pre><code>monster.ac:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="monster.ac:+2">Copy</button></div></dd></div><div><dt>The target makes a save when you hit</dt><dd><div class="code"><pre><code><i class="k">when</i> attack.weapon.hit <i class="k">then</i> <i class="k">can</i> target.save(con | dc: pc.dc | failed<span class="arrow">-&gt;</span>prone)</code></pre><button type="button" class="copy" data-copy="when attack.weapon.hit then can target.save(con | dc: pc.dc | failed-&gt;prone)">Copy</button></div></dd></div><div><dt>Add 2 to the damage of this spell alone</dt><dd><div class="code"><pre><code>entry.damage:+<i class="d">2</i></code></pre><button type="button" class="copy" data-copy="entry.damage:+2">Copy</button></div></dd></div></dl><p>A name can have a word before it that says whose number it is. Without one, it is the character&#39;s.</p>
+<div class="tablewrap"><table><thead><tr><th>Before the name</th><th>Whose it is</th></tr></thead><tbody><tr><td><code>pc.</code></td><td>The character&#39;s. The same as writing nothing.</td></tr>
+<tr><td><code>item.</code></td><td>Of the very item the effect is written on.</td></tr>
+<tr><td><code>monster.</code></td><td>Of the creature whose entry it is written on.</td></tr>
+<tr><td><code>target.</code></td><td>Of whoever you attack.</td></tr>
+<tr><td><code>entry.</code></td><td>Of the entry it is written on, whatever that is.</td></tr></tbody></table></div>
+<h2 id="pc"><a class="anchor" href="#pc"><code>pc</code> <span>The character</span></a></h2>
+<p><code>pc.ac:+<i class="d">1</i></code> and <code>ac:+<i class="d">1</i></code> are one effect, so write the shorter. The longer one is there for when both the character and something else are in one line.</p>
+<h2 id="item"><a class="anchor" href="#item"><code>item</code> <span>This item</span></a></h2>
+<p>It is about this copy: of two daggers in two hands, only the one with the effect is better. It stands before <code>attack</code>, <code>damage</code>, <code>reach</code> and <code>range</code>, and <a href="attacks.html#item.attack">Attacks and damage</a> has the examples. What the item was found with is <code>item.bonus</code>, <code>item.choice</code> and <code>item.found</code>: see <a href="items.html">Magic items</a>.</p>
+<h2 id="monster"><a class="anchor" href="#monster"><code>monster</code> <span>This creature</span></a></h2>
+<p>For the entry of a creature. It moves the creature&#39;s own numbers, both when a spell brings it and when a character takes its form:</p>
+<div class="code"><pre><code>monster.ac:+<i class="d">2</i>
+monster.hp.max:+<i class="d">10</i>
+monster.attack:+monster.str.mod
+monster.damage.fire:+<i class="d">1d6</i></code></pre><button type="button" class="copy" data-copy="monster.ac:+2
+monster.hp.max:+10
+monster.attack:+monster.str.mod
+monster.damage.fire:+1d6">Copy</button></div><p><code>monster.str.mod</code> and the other abilities are the scores printed on the entry. A name with nothing before it is still the character: whoever is in the creature&#39;s form.</p>
+<h2 id="target"><a class="anchor" href="#target"><code>target</code> <span>Whoever you attack</span></a></h2>
+<p>The sheet does not hold the target, so it says what the target has to do and the table does it. For now the one thing to ask is <a href="attacks.html#on-a-hit-or-a-miss">a saving throw</a>.</p>
+<h2 id="entry"><a class="anchor" href="#entry"><code>entry</code> <span>Whatever this is</span></a></h2>
+<p>One word that fits every entry. It means what the entry is, so an effect copied from one entry to another still speaks of the right one:</p>
+<div class="tablewrap"><table><thead><tr><th>On</th><th><code>entry.</code> is</th></tr></thead><tbody><tr><td>an item</td><td><code>item.</code></td></tr>
+<tr><td>a creature</td><td><code>monster.</code></td></tr>
+<tr><td>a spell</td><td>that spell alone: <code>entry.damage:+<i class="d">2</i></code> adds nothing to other spells, and <code><i class="k">when</i> entry.cast</code> is its own casting</td></tr>
+<tr><td>a state</td><td>that state: <code>entry.active</code>, <code>entry.starts</code>, <code>entry.ends</code></td></tr>
+<tr><td>a class</td><td>that class: <code>entry.level</code></td></tr>
+<tr><td>anything else</td><td>the name it is known by: <code>entry.left</code> is a pool with the same id</td></tr></tbody></table></div>
+
+<p class="next">Next: <a href="reading-an-effect.html">How to read an effect</a></p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#pc"><code>pc</code></a></li><li class="d2"><a href="#item"><code>item</code></a></li><li class="d2"><a href="#monster"><code>monster</code></a></li><li class="d2"><a href="#target"><code>target</code></a></li><li class="d2"><a href="#entry"><code>entry</code></a></li></ul></nav>
+</div>
+</body>
+</html>
