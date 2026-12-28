@@ -73,6 +73,9 @@ a {
 }
 
 /* ── the bar ── */
+.tools {
+	display: contents;
+}
 header {
 	position: sticky;
 	top: 0;
@@ -545,35 +548,115 @@ thead th {
 	}
 }
 @media (max-width: 60rem) {
+	/* what is pressed is where the thumb is: the bar stands at the bottom, and opens upwards */
+	:root {
+		--over: calc(var(--keyboard, 0px) + max(0.4rem, env(safe-area-inset-bottom)));
+		--side: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+		--pages: 5.5rem;
+		--press: 2.75rem;
+	}
+	body {
+		padding-bottom: calc(var(--press) + 1.8rem + env(safe-area-inset-bottom));
+	}
+	main,
+	main [id] {
+		scroll-margin-top: 1rem;
+	}
 	header {
-		padding: 0 1rem;
+		position: static;
+		z-index: auto;
+		height: auto;
+		padding: 0.75rem var(--side) 0;
+		background: none;
+		border: 0;
+	}
+	.tools {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem var(--side) var(--over);
+		padding-left: calc(var(--side) + var(--pages) + 0.5rem);
+		background: var(--raised);
+		border-top: 1px solid var(--line);
+	}
+	.find {
+		position: static;
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+	}
+	/* below 16px iOS zooms the page in on the field */
+	.find input {
+		height: var(--press);
+		padding-right: 0.75rem;
+		font-size: 1rem;
+	}
+	.find kbd {
+		display: none;
+	}
+	#found {
+		top: auto;
+		right: var(--side);
+		bottom: calc(100% + 0.4rem);
+		left: var(--side);
+		width: auto;
+		max-height: min(70vh, calc(var(--seen, 100vh) - 6rem));
+	}
+	#found a {
+		padding-block: 0.6rem;
+	}
+	.theme {
+		width: var(--press);
+		height: var(--press);
 	}
 	.page {
 		display: block;
-		padding: 0 1rem;
+		padding: 0 var(--side);
 	}
 	.nav {
-		position: static;
+		position: fixed;
+		inset: auto auto var(--over) var(--side);
+		z-index: 3;
+		width: var(--pages);
 		max-height: none;
 		padding: 0;
-		margin-top: 1rem;
-		border: 1px solid var(--line);
-		border-radius: 6px;
+		overflow: visible;
 	}
 	.nav summary {
-		display: block;
-		padding: 0.55rem 0.9rem;
+		display: grid;
+		place-items: center;
+		height: var(--press);
+		background: var(--bg);
+		border: 1px solid var(--line);
+		border-radius: 6px;
 		cursor: pointer;
 		font-weight: 600;
 	}
+	.nav[open] summary {
+		background: var(--sunk);
+	}
 	.nav nav {
-		padding: 0.4rem 0.9rem 1rem;
+		position: absolute;
+		bottom: calc(100% + 0.8rem);
+		left: 0;
+		width: min(22rem, calc(100vw - 2 * var(--side)));
+		max-height: min(75vh, calc(var(--seen, 100vh) - 6rem));
+		padding: 0.4rem 0.9rem 0.8rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--raised);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
 	}
 	.nav li a {
-		padding-block: 0.4rem;
+		padding-block: 0.55rem;
 	}
 	main {
-		padding-top: 1.5rem;
+		padding-top: 1rem;
 	}
 	h1 {
 		font-size: 1.8rem;

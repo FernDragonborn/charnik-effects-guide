@@ -124,10 +124,43 @@
 	systemDark.addEventListener('change', nameTheme);
 	nameTheme();
 
-	// a phone starts with the pages folded
+	// on a phone the pages are a sheet over the bar at the bottom: a press beside it or Escape folds it
 	const nav = document.querySelector('.nav');
-	if (matchMedia('(max-width: 60rem)').matches) nav.open = false;
-	document.querySelector('.nav [aria-current]')?.scrollIntoView({ block: 'nearest' });
+	const phone = matchMedia('(max-width: 60rem)');
+	const showCurrent = () => {
+		const sheet = nav.querySelector('nav');
+		const current = nav.querySelector('[aria-current]');
+		const box = phone.matches ? sheet : nav;
+		if (nav.open && current)
+			box.scrollTop +=
+				current.getBoundingClientRect().top -
+				box.getBoundingClientRect().top -
+				box.clientHeight / 2;
+	};
+	phone.addEventListener('change', () => (nav.open = !phone.matches));
+	nav.addEventListener('toggle', showCurrent);
+	showCurrent();
+	document.addEventListener('click', (event) => {
+		if (phone.matches && !event.target.closest('.nav')) nav.open = false;
+	});
+	nav.addEventListener('keydown', (event) => {
+		if (!phone.matches || event.code !== 'Escape') return;
+		nav.open = false;
+		nav.querySelector('summary').focus();
+	});
+
+	// an on-screen keyboard that lies over the page, as on iOS, would lie over the bar as well
+	const seen = window.visualViewport;
+	const overKeyboard = () => {
+		const hidden = seen.scale > 1 ? 0 : Math.max(0, innerHeight - seen.height - seen.offsetTop);
+		root.style.setProperty('--keyboard', `${hidden}px`);
+		root.style.setProperty('--seen', `${seen.height}px`);
+	};
+	if (seen) {
+		seen.addEventListener('resize', overKeyboard);
+		seen.addEventListener('scroll', overKeyboard);
+		overKeyboard();
+	}
 
 	const links = [...document.querySelectorAll('.here a')];
 	const headings = links.map((link) =>
